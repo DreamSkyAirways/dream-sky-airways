@@ -21,11 +21,13 @@ const serviceTabs = [
 
 type ServiceTab = (typeof serviceTabs)[number]["id"];
 
-/**
- * Design: one clean panel that floats over the bottom of the hero.
- * Tabs sit inside the panel as a text row; the active tab is marked by an
- * underline that slides between tabs (the only motion, and it answers a click).
- */
+// Sirf in 3 tabs ka active background alag hoga
+const tabColors: Partial<Record<ServiceTab, string>> = {
+  Flight: "linear-gradient(135deg, #0284c7, #38bdf8)", // blue
+  Hotel: "linear-gradient(135deg, #d97706, #fbbf24)",  // amber
+  Bus: "linear-gradient(135deg, #16a34a, #4ade80)",    // green
+};
+
 export default function DarkBookingSearch() {
   const [selectedOption, setSelectedOption] = useState<ServiceTab>("Flight");
 
@@ -39,10 +41,13 @@ export default function DarkBookingSearch() {
         <div
           role="tablist"
           aria-label="Booking type"
-          className="scrollbar-hide flex overflow-x-auto border-b border-neutral-200 bg-neutral-50 px-2 sm:px-4"
+          className="scrollbar-hide flex items-end gap-1 overflow-x-auto border-b border-neutral-200 bg-neutral-50 px-2 pt-2 sm:px-4"
         >
           {serviceTabs.map(({ id, label, icon: Icon }) => {
             const isActive = selectedOption === id;
+            const activeBg = tabColors[id];
+            const hasColor = isActive && !!activeBg;
+
             return (
               <button
                 key={id}
@@ -52,15 +57,19 @@ export default function DarkBookingSearch() {
                 aria-selected={isActive}
                 aria-controls={`panel-${id}`}
                 onClick={() => setSelectedOption(id)}
-                className={`relative flex shrink-0 items-center gap-2 px-4 py-4 text-sm font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-neutral-900 sm:px-6 ${
-                  isActive
+                style={hasColor ? { backgroundImage: activeBg } : undefined}
+                className={`relative flex shrink-0 items-center gap-2 rounded-t-xl px-4 py-3 text-sm font-medium transition-all duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-neutral-900 sm:px-6 ${
+                  hasColor
+                    ? "text-white shadow-md"
+                    : isActive
                     ? "text-neutral-900"
                     : "text-neutral-500 hover:text-neutral-800"
                 }`}
               >
                 <Icon className="h-[18px] w-[18px]" aria-hidden="true" />
                 <span>{label}</span>
-                {isActive && (
+                {/* Underline sirf un tabs ke liye jinka color set nahi hai */}
+                {isActive && !activeBg && (
                   <motion.span
                     layoutId="booking-tab-underline"
                     className="absolute inset-x-3 bottom-0 h-[3px] rounded-t-full bg-neutral-900"
@@ -72,7 +81,7 @@ export default function DarkBookingSearch() {
           })}
         </div>
 
-        {/* Form */}
+        {/* Form (background same rahega) */}
         <div
           role="tabpanel"
           id={`panel-${selectedOption}`}

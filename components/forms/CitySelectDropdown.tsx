@@ -1,6 +1,14 @@
 "use client";
 
-import React, { useState, useRef, useEffect, useId } from "react";
+import React, {
+  useState,
+  useRef,
+  useEffect,
+  useLayoutEffect,
+  useId,
+  useCallback,
+} from "react";
+import { createPortal } from "react-dom";
 import { MapPin, Building2, Compass, Check } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 
@@ -59,7 +67,9 @@ export default function CityInputField({
   isDark = false,
 }: CityInputFieldProps) {
   const [isOpen, setIsOpen] = useState(false);
+  const [pos, setPos] = useState({ top: 0, left: 0, width: 320 });
   const containerRef = useRef<HTMLDivElement | null>(null);
+  const popupRef = useRef<HTMLDivElement | null>(null);
   const instanceId = useId();
 
   const defaultInputClass = isDark
@@ -83,9 +93,10 @@ export default function CityInputField({
   // Close dropdown when another form popover opens or outside click occurs
   useEffect(() => {
     const handleClickOutside = (e: MouseEvent) => {
-      if (containerRef.current && !containerRef.current.contains(e.target as Node)) {
-        setIsOpen(false);
-      }
+      const target = e.target as Node;
+      const insideInput = containerRef.current?.contains(target);
+      const insidePopup = popupRef.current?.contains(target);
+      if (!insideInput && !insidePopup) setIsOpen(false);
     };
 
     const handleOtherPopoverOpen = (e: Event) => {
@@ -96,15 +107,11 @@ export default function CityInputField({
     };
 
     document.addEventListener("mousedown", handleClickOutside);
-    if (typeof window !== "undefined") {
-      window.addEventListener("form-popover-open", handleOtherPopoverOpen);
-    }
+    window.addEventListener("form-popover-open", handleOtherPopoverOpen);
 
     return () => {
       document.removeEventListener("mousedown", handleClickOutside);
-      if (typeof window !== "undefined") {
-        window.removeEventListener("form-popover-open", handleOtherPopoverOpen);
-      }
+      window.removeEventListener("form-popover-open", handleOtherPopoverOpen);
     };
   }, [instanceId]);
 
@@ -119,6 +126,39 @@ export default function CityInputField({
       item.country.toLowerCase().includes(query)
     );
   });
+
+  // Dropdown ki position input ke hisaab se nikalo
+  const updatePosition = useCallback(() => {
+    if (!containerRef.current) return;
+    const rect = containerRef.current.getBoundingClientRect();
+    const margin = 8;
+    const width = Math.min(
+      Math.max(rect.width, 280),
+      window.innerWidth - margin * 2
+    );
+    const popupH = popupRef.current?.offsetHeight ?? 340;
+
+    let left = rect.left;
+    left = Math.max(margin, Math.min(left, window.innerWidth - width - margin));
+
+    let top = rect.bottom + 8;
+    // Neeche jagah kam ho aur upar zyada ho to upar kholo
+    if (top + popupH > window.innerHeight && rect.top > popupH + 8) {
+      top = rect.top - popupH - 8;
+    }
+    setPos({ top, left, width });
+  }, []);
+
+  useLayoutEffect(() => {
+    if (!isOpen) return;
+    updatePosition();
+    window.addEventListener("resize", updatePosition);
+    window.addEventListener("scroll", updatePosition, true);
+    return () => {
+      window.removeEventListener("resize", updatePosition);
+      window.removeEventListener("scroll", updatePosition, true);
+    };
+  }, [isOpen, filteredCities.length, updatePosition]);
 
   const handleSelect = (cityObj: CityOption) => {
     const formatted = cityObj.code ? `${cityObj.city} (${cityObj.code})` : cityObj.city;
@@ -156,104 +196,115 @@ export default function CityInputField({
         {subLabel && <p className={`text-xs mt-1 font-medium ${isDark ? "text-gray-400" : "text-gray-500"}`}>{subLabel}</p>}
       </div>
 
-      {/* City Dropdown Menu */}
-      <AnimatePresence>
-        {isOpen && (
-          <motion.div
-            initial={{ opacity: 0, y: 8, scale: 0.98 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 6, scale: 0.98 }}
-            transition={{ duration: 0.18, ease: "easeOut" }}
-            className={`absolute left-0 top-full mt-2 w-full min-w-[280px] max-w-sm sm:max-w-md rounded-2xl shadow-2xl z-[9999] overflow-hidden text-left ${isDark
-              ? "bg-slate-900/95 backdrop-blur-2xl border border-white/10 text-white"
-              : "bg-white border border-gray-200 text-gray-900"
-              }`}
-          >
-            {/* Header Title */}
-            <div className={`px-4 py-2.5 border-b flex items-center justify-between text-xs font-bold uppercase tracking-wider ${isDark
-              ? "bg-slate-950/80 border-white/10 text-white"
-              : "bg-gray-50 border-gray-100 text-gray-700"
-              }`}>
-              <span>{value ? "Search Results" : "Popular Destinations & Cities"}</span>
-              <span className={isDark ? "text-gray-300" : "text-black"}>Select City</span>
-            </div>
-
-            {/* City Options List */}
-            <div className={`max-h-64 overflow-y-auto divide-y scrollbar-thin ${isDark
-              ? "divide-white/5 scrollbar-thumb-white/20"
-              : "divide-gray-100 scrollbar-thumb-gray-300"
-              }`}>
-              {filteredCities.length > 0 ? (
-                filteredCities.map((item, idx) => {
-                  const isSelected = value.toLowerCase().includes(item.city.toLowerCase());
-                  return (
-                    <div
-                      key={idx}
-                      onClick={() => handleSelect(item)}
-                      className={`flex items-center justify-between p-3 cursor-pointer transition-colors group ${isDark
-                        ? isSelected
-                          ? "bg-white/15 text-white font-bold"
-                          : "hover:bg-white/10 text-gray-200"
-                        : isSelected
-                          ? "bg-gray-100 font-bold"
-                          : "hover:bg-gray-50"
-                        }`}
-                    >
-                      <div className="flex items-center gap-3">
-                        <div className={`w-8 h-8 rounded-full flex items-center justify-center shrink-0 transition-colors ${isDark
-                          ? "bg-white/10 text-white group-hover:bg-white group-hover:text-black"
-                          : "bg-gray-100 text-black group-hover:bg-black group-hover:text-white"
-                          }`}>
-                          {item.type === "international" ? (
-                            <Compass size={16} />
-                          ) : item.type === "beach" ? (
-                            <MapPin size={16} />
-                          ) : (
-                            <Building2 size={16} />
-                          )}
-                        </div>
-                        <div>
-                          <div className="flex items-center gap-2">
-                            <span className={`font-bold text-sm transition-colors ${isDark
-                              ? "text-white group-hover:text-white"
-                              : "text-gray-900 group-hover:text-black"
-                              }`}>
-                              {item.city}
-                            </span>
-                            {item.code && (
-                              <span className={`text-xs font-mono font-semibold px-1.5 py-0.5 rounded ${isDark
-                                ? "bg-white/10 text-gray-300"
-                                : "bg-gray-100 text-gray-500"
-                                }`}>
-                                {item.code}
-                              </span>
-                            )}
-                          </div>
-                          <p className={`text-xs line-clamp-1 ${isDark ? "text-gray-400" : "text-gray-500"}`}>{item.name}</p>
-                        </div>
-                      </div>
-
-                      {isSelected && <Check size={16} className={isDark ? "text-white shrink-0" : "text-black shrink-0"} />}
-                    </div>
-                  );
-                })
-              ) : (
-                <div className={`p-4 text-center text-sm ${isDark ? "text-gray-400" : "text-gray-500"}`}>
-                  No cities matching &quot;{value}&quot;
+      {/* City Dropdown Menu: body mein render hota hai, isliye sabse upar aayega */}
+      {typeof document !== "undefined" &&
+        createPortal(
+          <AnimatePresence>
+            {isOpen && (
+              <motion.div
+                ref={popupRef}
+                initial={{ opacity: 0, y: 8, scale: 0.98 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                exit={{ opacity: 0, y: 6, scale: 0.98 }}
+                transition={{ duration: 0.18, ease: "easeOut" }}
+                style={{
+                  position: "fixed",
+                  top: pos.top,
+                  left: pos.left,
+                  width: pos.width,
+                }}
+                className={`z-[99999] rounded-2xl shadow-2xl overflow-hidden text-left ${isDark
+                  ? "bg-slate-900/95 backdrop-blur-2xl border border-white/10 text-white"
+                  : "bg-white border border-gray-200 text-gray-900"
+                  }`}
+              >
+                {/* Header Title */}
+                <div className={`px-4 py-2.5 border-b flex items-center justify-between text-xs font-bold uppercase tracking-wider ${isDark
+                  ? "bg-slate-950/80 border-white/10 text-white"
+                  : "bg-gray-50 border-gray-100 text-gray-700"
+                  }`}>
+                  <span>{value ? "Search Results" : "Popular Destinations & Cities"}</span>
+                  <span className={isDark ? "text-gray-300" : "text-black"}>Select City</span>
                 </div>
-              )}
-            </div>
 
-            {/* Footer hint */}
-            <div className={`px-4 py-2 text-[11px] font-medium text-center border-t ${isDark
-              ? "bg-slate-950/80 border-white/10 text-gray-300"
-              : "bg-gray-50 border-gray-200 text-gray-700"
-              }`}>
-              💡 Type any city name or select from the list above
-            </div>
-          </motion.div>
+                {/* City Options List */}
+                <div className={`max-h-64 overflow-y-auto divide-y scrollbar-thin ${isDark
+                  ? "divide-white/5 scrollbar-thumb-white/20"
+                  : "divide-gray-100 scrollbar-thumb-gray-300"
+                  }`}>
+                  {filteredCities.length > 0 ? (
+                    filteredCities.map((item, idx) => {
+                      const isSelected = value.toLowerCase().includes(item.city.toLowerCase());
+                      return (
+                        <div
+                          key={idx}
+                          onClick={() => handleSelect(item)}
+                          className={`flex items-center justify-between p-3 cursor-pointer transition-colors group ${isDark
+                            ? isSelected
+                              ? "bg-white/15 text-white font-bold"
+                              : "hover:bg-white/10 text-gray-200"
+                            : isSelected
+                              ? "bg-gray-100 font-bold"
+                              : "hover:bg-gray-50"
+                            }`}
+                        >
+                          <div className="flex items-center gap-3">
+                            <div className={`w-8 h-8 rounded-full flex items-center justify-center shrink-0 transition-colors ${isDark
+                              ? "bg-white/10 text-white group-hover:bg-white group-hover:text-black"
+                              : "bg-gray-100 text-black group-hover:bg-black group-hover:text-white"
+                              }`}>
+                              {item.type === "international" ? (
+                                <Compass size={16} />
+                              ) : item.type === "beach" ? (
+                                <MapPin size={16} />
+                              ) : (
+                                <Building2 size={16} />
+                              )}
+                            </div>
+                            <div>
+                              <div className="flex items-center gap-2">
+                                <span className={`font-bold text-sm transition-colors ${isDark
+                                  ? "text-white group-hover:text-white"
+                                  : "text-gray-900 group-hover:text-black"
+                                  }`}>
+                                  {item.city}
+                                </span>
+                                {item.code && (
+                                  <span className={`text-xs font-mono font-semibold px-1.5 py-0.5 rounded ${isDark
+                                    ? "bg-white/10 text-gray-300"
+                                    : "bg-gray-100 text-gray-500"
+                                    }`}>
+                                    {item.code}
+                                  </span>
+                                )}
+                              </div>
+                              <p className={`text-xs line-clamp-1 ${isDark ? "text-gray-400" : "text-gray-500"}`}>{item.name}</p>
+                            </div>
+                          </div>
+
+                          {isSelected && <Check size={16} className={isDark ? "text-white shrink-0" : "text-black shrink-0"} />}
+                        </div>
+                      );
+                    })
+                  ) : (
+                    <div className={`p-4 text-center text-sm ${isDark ? "text-gray-400" : "text-gray-500"}`}>
+                      No cities matching &quot;{value}&quot;
+                    </div>
+                  )}
+                </div>
+
+                {/* Footer hint */}
+                <div className={`px-4 py-2 text-[11px] font-medium text-center border-t ${isDark
+                  ? "bg-slate-950/80 border-white/10 text-gray-300"
+                  : "bg-gray-50 border-gray-200 text-gray-700"
+                  }`}>
+                  💡 Type any city name or select from the list above
+                </div>
+              </motion.div>
+            )}
+          </AnimatePresence>,
+          document.body
         )}
-      </AnimatePresence>
     </div>
   );
 }

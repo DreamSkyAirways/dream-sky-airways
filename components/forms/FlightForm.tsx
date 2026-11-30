@@ -1,18 +1,17 @@
 "use client";
 
-import React, { useState, useRef, useEffect } from "react";
-import { GoArrowSwitch } from "react-icons/go";
 import {
-  CalendarDays,
-  PlaneLanding,
-  PlaneTakeoff,
-  Search,
-  Users,
-  ArrowRight,
+    ArrowRight,
+    CalendarDays,
+    PlaneLanding,
+    PlaneTakeoff,
+    Users
 } from "lucide-react";
-import DepartureCalendar from "./DepartureCalendar";
 import { useRouter } from "next/navigation";
+import React, { useEffect, useRef, useState } from "react";
+import { GoArrowSwitch } from "react-icons/go";
 import CityInputField from "./CitySelectDropdown";
+import DepartureCalendar from "./DepartureCalendar";
 
 const TripTabs = ["One Way", "Round Trip", "Multi City"];
 
@@ -29,7 +28,7 @@ interface FlightFormProps {
   isDark?: boolean;
 }
 
-const FlightForm = ({ isDark = false }: FlightFormProps) => {
+const FlightForm = ({isDark = false}: FlightFormProps) => {
   const router = useRouter();
   const [showTraveller, setShowTraveller] = useState(false);
   const travellerRef = useRef<HTMLDivElement | null>(null);
@@ -39,14 +38,19 @@ const FlightForm = ({ isDark = false }: FlightFormProps) => {
     setShowTraveller(nextState);
     if (nextState && typeof window !== "undefined") {
       window.dispatchEvent(
-        new CustomEvent("form-popover-open", { detail: { id: "flight-traveller-popover" } })
+        new CustomEvent("form-popover-open", {
+          detail: {id: "flight-traveller-popover"},
+        }),
       );
     }
   };
 
   useEffect(() => {
     const handleClickOutside = (e: MouseEvent) => {
-      if (travellerRef.current && !travellerRef.current.contains(e.target as Node)) {
+      if (
+        travellerRef.current &&
+        !travellerRef.current.contains(e.target as Node)
+      ) {
         setShowTraveller(false);
       }
     };
@@ -101,13 +105,13 @@ const FlightForm = ({ isDark = false }: FlightFormProps) => {
   const handleChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>,
   ) => {
-    const { name, value } = e.target;
-    setFormData((prev) => ({ ...prev, [name]: value }));
+    const {name, value} = e.target;
+    setFormData((prev) => ({...prev, [name]: value}));
   };
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    console.log("Search Data:", { tripType, ...formData });
+    console.log("Search Data:", {tripType, ...formData});
     router.push("/flights");
   };
 
@@ -120,14 +124,15 @@ const FlightForm = ({ isDark = false }: FlightFormProps) => {
             key={trip}
             type="button"
             onClick={() => setTripType(trip as typeof tripType)}
-            className={`px-6 py-3 rounded-2xl font-bold transition-all duration-200 border text-sm sm:text-base ${isDark
-              ? tripType === trip
-                ? "bg-white text-black font-extrabold border-white shadow-lg scale-105"
-                : "bg-slate-800/80 text-gray-200 border-white/10 hover:border-white/40 hover:text-white"
-              : tripType === trip
-                ? "bg-black text-white border-black shadow-lg"
-                : "bg-white text-gray-700 border-gray-300 hover:bg-gray-50"
-              }`}
+            className={`px-6 py-3 rounded-2xl font-bold transition-all duration-200 border text-sm sm:text-base ${
+              isDark
+                ? tripType === trip
+                  ? "bg-white text-black font-extrabold border-white shadow-lg scale-105"
+                  : "bg-slate-800/80 text-gray-200 border-white/10 hover:border-white/40 hover:text-white"
+                : tripType === trip
+                  ? "bg-black text-white border-black shadow-lg"
+                  : "bg-white text-gray-700 border-gray-300 hover:bg-gray-50"
+            }`}
           >
             {trip}
           </button>
@@ -140,10 +145,11 @@ const FlightForm = ({ isDark = false }: FlightFormProps) => {
           {/* One Way & Round Trip */}
           {(tripType === "One Way" || tripType === "Round Trip") && (
             <div
-              className={`grid grid-cols-1 md:grid-cols-2 xl:grid-cols-12 gap-3.5 relative p-4 sm:p-5 rounded-3xl border ${isDark
-                ? "bg-slate-900/90 backdrop-blur-2xl border-white/10 text-white"
-                : "bg-gray-50 border-gray-200 text-gray-900"
-                }`}
+              className={`grid grid-cols-1 md:grid-cols-2 xl:grid-cols-12 gap-3.5 relative p-4 sm:p-5 rounded-3xl border ${
+                isDark
+                  ? "bg-slate-900/90 backdrop-blur-2xl border-white/10 text-white"
+                  : "bg-gray-50 border-gray-200 text-gray-900"
+              }`}
             >
               {/* From */}
               <div className="xl:col-span-3">
@@ -152,7 +158,9 @@ const FlightForm = ({ isDark = false }: FlightFormProps) => {
                   icon={<PlaneTakeoff size={16} />}
                   name="from"
                   value={formData.from}
-                  onChange={(val) => setFormData((prev) => ({ ...prev, from: val }))}
+                  onChange={(val) =>
+                    setFormData((prev) => ({...prev, from: val}))
+                  }
                   placeholder="Delhi (DEL)"
                   subLabel="Departure City"
                   isDark={isDark}
@@ -164,10 +172,11 @@ const FlightForm = ({ isDark = false }: FlightFormProps) => {
                 <button
                   type="button"
                   onClick={handleSwap}
-                  className={`p-2.5 rounded-full border shadow-xl hover:rotate-180 transition-all duration-300 ${isDark
-                    ? "bg-slate-800 border-white/20 text-white hover:bg-white hover:text-black hover:border-white"
-                    : "bg-white border-gray-300 text-black hover:bg-gray-100"
-                    }`}
+                  className={`p-2.5 rounded-full border shadow-xl hover:rotate-180 transition-all duration-300 ${
+                    isDark
+                      ? "bg-slate-800 border-white/20 text-white hover:bg-white hover:text-black hover:border-white"
+                      : "bg-white border-gray-300 text-black hover:bg-gray-100"
+                  }`}
                 >
                   <GoArrowSwitch className="text-xl" />
                 </button>
@@ -180,7 +189,9 @@ const FlightForm = ({ isDark = false }: FlightFormProps) => {
                   icon={<PlaneLanding size={16} />}
                   name="to"
                   value={formData.to}
-                  onChange={(val) => setFormData((prev) => ({ ...prev, to: val }))}
+                  onChange={(val) =>
+                    setFormData((prev) => ({...prev, to: val}))
+                  }
                   placeholder="Mumbai (BOM)"
                   subLabel="Destination City"
                   isDark={isDark}
@@ -188,8 +199,16 @@ const FlightForm = ({ isDark = false }: FlightFormProps) => {
               </div>
 
               {/* Departure Date */}
-              <div className={isDark ? "xl:col-span-3 bg-slate-900/60 backdrop-blur-md border border-white/15 hover:border-white/30 rounded-2xl p-3.5 sm:p-4 text-white shadow-md transition-all" : "xl:col-span-3 p-3 border-b md:border-b xl:border-r xl:border-b-0 border-white/10"}>
-                <div className={`flex items-center gap-2 text-xs sm:text-sm font-bold uppercase tracking-wider mb-1.5 ${isDark ? "text-gray-300" : "text-gray-500"}`}>
+              <div
+                className={
+                  isDark
+                    ? "xl:col-span-3 bg-slate-900/60 backdrop-blur-md border border-white/15 hover:border-white/30 rounded-2xl p-3.5 sm:p-4 text-white shadow-md transition-all"
+                    : "xl:col-span-3 p-3 border-b md:border-b xl:border-r xl:border-b-0 border-white/10"
+                }
+              >
+                <div
+                  className={`flex items-center gap-2 text-xs sm:text-sm font-bold uppercase tracking-wider mb-1.5 ${isDark ? "text-gray-300" : "text-gray-500"}`}
+                >
                   <CalendarDays size={15} />
                   <span>Departure</span>
                 </div>
@@ -198,8 +217,16 @@ const FlightForm = ({ isDark = false }: FlightFormProps) => {
 
               {/* Return Date */}
               {tripType === "Round Trip" && (
-                <div className={isDark ? "xl:col-span-3 bg-slate-900/60 backdrop-blur-md border border-white/15 hover:border-white/30 rounded-2xl p-3.5 sm:p-4 text-white shadow-md transition-all" : "lg:col-span-3 border-r border-white/10 p-3"}>
-                  <div className={`flex items-center gap-2 text-xs sm:text-sm font-bold uppercase tracking-wider mb-1.5 ${isDark ? "text-gray-300" : "text-gray-500"}`}>
+                <div
+                  className={
+                    isDark
+                      ? "xl:col-span-3 bg-slate-900/60 backdrop-blur-md border border-white/15 hover:border-white/30 rounded-2xl p-3.5 sm:p-4 text-white shadow-md transition-all"
+                      : "lg:col-span-3 border-r border-white/10 p-3"
+                  }
+                >
+                  <div
+                    className={`flex items-center gap-2 text-xs sm:text-sm font-bold uppercase tracking-wider mb-1.5 ${isDark ? "text-gray-300" : "text-gray-500"}`}
+                  >
                     <CalendarDays size={15} />
                     <span>Return</span>
                   </div>
@@ -208,27 +235,41 @@ const FlightForm = ({ isDark = false }: FlightFormProps) => {
               )}
 
               {/* Travellers & Class */}
-              <div ref={travellerRef} className={`relative ${isDark ? "xl:col-span-3 bg-slate-900/60 backdrop-blur-md border border-white/15 hover:border-white/30 rounded-2xl p-3.5 sm:p-4 text-white shadow-md transition-all" : "lg:col-span-3 p-3"}`}>
+              <div
+                ref={travellerRef}
+                className={`relative ${isDark ? "xl:col-span-3 bg-slate-900/60 backdrop-blur-md border border-white/15 hover:border-white/30 rounded-2xl p-3.5 sm:p-4 text-white shadow-md transition-all" : "lg:col-span-3 p-3"}`}
+              >
                 <div onClick={toggleTraveller} className="cursor-pointer">
-                  <div className={`flex items-center gap-2 text-xs sm:text-sm font-bold uppercase tracking-wider mb-1.5 ${isDark ? "text-gray-300" : "text-gray-500"}`}>
+                  <div
+                    className={`flex items-center gap-2 text-xs sm:text-sm font-bold uppercase tracking-wider mb-1.5 ${isDark ? "text-gray-300" : "text-gray-500"}`}
+                  >
                     <Users size={15} />
                     <span>Travellers & Class</span>
                   </div>
 
-                  <h2 className={`text-xl sm:text-2xl font-bold ${isDark ? "text-white" : "text-gray-900"}`}>
-                    {travellers.adults + travellers.children + travellers.infants}{" "}
+                  <h2
+                    className={`text-xl sm:text-2xl font-bold ${isDark ? "text-white" : "text-gray-900"}`}
+                  >
+                    {travellers.adults +
+                      travellers.children +
+                      travellers.infants}{" "}
                     Traveller
                   </h2>
 
-                  <p className={`text-xs mt-1 font-medium ${isDark ? "text-gray-400" : "text-gray-500"}`}>{travellers.travelClass}</p>
+                  <p
+                    className={`text-xs mt-1 font-medium ${isDark ? "text-gray-400" : "text-gray-500"}`}
+                  >
+                    {travellers.travelClass}
+                  </p>
                 </div>
 
                 {showTraveller && (
                   <div
-                    className={`absolute top-full right-0 mt-4 w-[350px] rounded-2xl shadow-2xl p-5 z-50 border ${isDark
-                      ? "bg-slate-900/95 backdrop-blur-2xl border-white/10 text-white"
-                      : "bg-white border-gray-200 text-gray-900"
-                      }`}
+                    className={`absolute top-full right-0 mt-4 w-[350px] rounded-2xl shadow-2xl p-5 z-50 border ${
+                      isDark
+                        ? "bg-slate-900/95 backdrop-blur-2xl border-white/10 text-white"
+                        : "bg-white border-gray-200 text-gray-900"
+                    }`}
                   >
                     {/* Adults */}
 
@@ -354,10 +395,11 @@ const FlightForm = ({ isDark = false }: FlightFormProps) => {
                               travelClass: item,
                             }))
                           }
-                          className={`border rounded-lg py-2 text-sm ${travellers.travelClass === item
-                            ? "bg-black text-white"
-                            : ""
-                            }`}
+                          className={`border rounded-lg py-2 text-sm ${
+                            travellers.travelClass === item
+                              ? "bg-black text-white"
+                              : ""
+                          }`}
                         >
                           {item}
                         </button>
@@ -381,15 +423,21 @@ const FlightForm = ({ isDark = false }: FlightFormProps) => {
           {tripType === "Multi City" && (
             <div className="space-y-8">
               {tripType === "Multi City" && (
-                <div className={`grid grid-cols-1 md:grid-cols-2 xl:grid-cols-15 gap-4 relative border p-4 sm:p-5 rounded-2xl ${isDark ? "bg-slate-900/90 backdrop-blur-2xl border-white/10" : "bg-gray-50 border-gray-200"}`}>
+                <div
+                  className={`grid grid-cols-1 md:grid-cols-2 xl:grid-cols-15 gap-4 relative border p-4 sm:p-5 rounded-2xl ${isDark ? "bg-slate-900/90 backdrop-blur-2xl border-white/10" : "bg-gray-50 border-gray-200"}`}
+                >
                   {/* From */}
-                  <div className={`lg:col-span-3 border-r p-3 ${isDark ? "border-white/10" : "border-gray-200"}`}>
+                  <div
+                    className={`lg:col-span-3 border-r p-3 ${isDark ? "border-white/10" : "border-gray-200"}`}
+                  >
                     <CityInputField
                       label="From"
                       icon={<PlaneTakeoff size={18} />}
                       name="from"
                       value={formData.from}
-                      onChange={(val) => setFormData((prev) => ({ ...prev, from: val }))}
+                      onChange={(val) =>
+                        setFormData((prev) => ({...prev, from: val}))
+                      }
                       placeholder="Delhi (DEL)"
                       subLabel="Departure City"
                       isDark={isDark}
@@ -403,17 +451,23 @@ const FlightForm = ({ isDark = false }: FlightFormProps) => {
                       onClick={handleSwap}
                       className={`p-1 rounded-full border hover:rotate-180 transition-all duration-300 ${isDark ? "bg-slate-800 border-white/20 text-white hover:bg-white hover:text-black" : "bg-white border-gray-300"}`}
                     >
-                      <GoArrowSwitch className={`text-2xl ${isDark ? "" : "text-blue-600"}`} />
+                      <GoArrowSwitch
+                        className={`text-2xl ${isDark ? "" : "text-blue-600"}`}
+                      />
                     </button>
                   </div>
 
-                  <div className={`lg:col-span-3 border-r p-3 ${isDark ? "border-white/10" : "border-gray-200"}`}>
+                  <div
+                    className={`lg:col-span-3 border-r p-3 ${isDark ? "border-white/10" : "border-gray-200"}`}
+                  >
                     <CityInputField
                       label="To"
                       icon={<PlaneLanding size={18} />}
                       name="to"
                       value={formData.to}
-                      onChange={(val) => setFormData((prev) => ({ ...prev, to: val }))}
+                      onChange={(val) =>
+                        setFormData((prev) => ({...prev, to: val}))
+                      }
                       placeholder="Mumbai (BOM)"
                       subLabel="Destination City"
                       isDark={isDark}
@@ -421,8 +475,12 @@ const FlightForm = ({ isDark = false }: FlightFormProps) => {
                     />
                   </div>
 
-                  <div className={`lg:col-span-3 border-r p-3 ${isDark ? "border-white/10" : "border-gray-200"}`}>
-                    <div className={`flex items-center gap-2 text-sm mb-2 ${isDark ? "text-gray-300" : "text-gray-500"}`}>
+                  <div
+                    className={`lg:col-span-3 border-r p-3 ${isDark ? "border-white/10" : "border-gray-200"}`}
+                  >
+                    <div
+                      className={`flex items-center gap-2 text-sm mb-2 ${isDark ? "text-gray-300" : "text-gray-500"}`}
+                    >
                       <CalendarDays size={18} />
                       <span>Departure</span>
                     </div>
@@ -431,8 +489,12 @@ const FlightForm = ({ isDark = false }: FlightFormProps) => {
 
                   {/* Return Date */}
 
-                  <div className={`lg:col-span-3 border-r p-3 ${isDark ? "border-white/10" : "border-gray-200"}`}>
-                    <div className={`flex items-center gap-2 text-sm mb-2 ${isDark ? "text-gray-300" : "text-gray-500"}`}>
+                  <div
+                    className={`lg:col-span-3 border-r p-3 ${isDark ? "border-white/10" : "border-gray-200"}`}
+                  >
+                    <div
+                      className={`flex items-center gap-2 text-sm mb-2 ${isDark ? "text-gray-300" : "text-gray-500"}`}
+                    >
                       <CalendarDays size={18} />
                       <span>Return</span>
                     </div>
@@ -445,19 +507,27 @@ const FlightForm = ({ isDark = false }: FlightFormProps) => {
                       onClick={() => setShowTraveller(!showTraveller)}
                       className="cursor-pointer"
                     >
-                      <div className={`flex items-center gap-2 text-sm mb-2 ${isDark ? "text-gray-300" : "text-gray-500"}`}>
+                      <div
+                        className={`flex items-center gap-2 text-sm mb-2 ${isDark ? "text-gray-300" : "text-gray-500"}`}
+                      >
                         <Users size={18} />
                         <span>Travellers & Class</span>
                       </div>
 
-                      <h2 className={`text-2xl font-bold ${isDark ? "text-white" : "text-gray-900"}`}>
+                      <h2
+                        className={`text-2xl font-bold ${isDark ? "text-white" : "text-gray-900"}`}
+                      >
                         {travellers.adults +
                           travellers.children +
                           travellers.infants}{" "}
                         Traveller
                       </h2>
 
-                      <p className={`text-sm ${isDark ? "text-gray-400" : "text-gray-500"}`}>{travellers.travelClass}</p>
+                      <p
+                        className={`text-sm ${isDark ? "text-gray-400" : "text-gray-500"}`}
+                      >
+                        {travellers.travelClass}
+                      </p>
                     </div>
                     {showTraveller && (
                       <div
@@ -595,10 +665,11 @@ const FlightForm = ({ isDark = false }: FlightFormProps) => {
                                   travelClass: item,
                                 }))
                               }
-                              className={`border rounded-lg py-2 text-sm ${travellers.travelClass === item
-                                ? "bg-black text-white"
-                                : ""
-                                }`}
+                              className={`border rounded-lg py-2 text-sm ${
+                                travellers.travelClass === item
+                                  ? "bg-black text-white"
+                                  : ""
+                              }`}
                             >
                               {item}
                             </button>

@@ -7,11 +7,33 @@ import { ChevronLeft, ChevronRight, Star, MapPin } from "lucide-react";
 import { packages } from "@/components/data/package";
 
 const SERIF = "'Fraunces', 'Iowan Old Style', Georgia, serif";
+const SITE_URL = "https://www.yourdomain.com"; // apna real domain daalo
 
 /**
- * Compact cards: square photo, price chip on the photo,
- * title + location + duration underneath. Slider is controlled by the visitor.
+ * SEO notes
+ * - h2 mein main keyword "holiday packages" aur "flights, hotels, sightseeing" hai.
+ * - Paragraph mein bataya hai ki card par kya milega (price, din, location),
+ *   taaki search engine aur AI search ko section ka kaam samajh aaye.
+ * - Image alt mein package ka naam + location + duration hai (har image ka alag).
+ * - JSON-LD mein packages ki ItemList hai.
  */
+const COPY = {
+  heading: "Holiday packages from India with flights, hotels and sightseeing",
+  body: "Pick a trip by budget and number of days. Every card shows the per-person price, the destination and the trip length, so you can compare packages before you book.",
+};
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  name: "Popular holiday packages",
+  itemListElement: packages.map((pkg, i) => ({
+    "@type": "ListItem",
+    position: i + 1,
+    name: pkg.title,
+    url: `${SITE_URL}/packages/${pkg.slug}`,
+  })),
+};
+
 export default function PopularDestinations() {
   const sliderRef = useRef<HTMLUListElement>(null);
 
@@ -30,10 +52,15 @@ export default function PopularDestinations() {
     "flex h-10 w-10 items-center justify-center rounded-full border border-neutral-300 text-neutral-800 transition-colors hover:border-neutral-900 hover:bg-neutral-900 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-900";
 
   return (
-    <section
-      aria-labelledby="popular-packages-heading"
-      className="mx-auto w-full max-w-[1700px] bg-white px-4 py-12 sm:px-8 sm:py-16 lg:px-12 xl:px-16"
-    >
+   <section
+  aria-labelledby="popular-packages-heading"
+  className="mx-auto w-full max-w-[1700px] bg-white px-4 pb-12 pt-6 sm:px-8 sm:pb-16 sm:pt-8 lg:px-12 xl:px-16"
+>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
+
       <div className="mb-6 flex items-end justify-between gap-4 sm:mb-8">
         <div className="max-w-xl">
           <h2
@@ -41,17 +68,27 @@ export default function PopularDestinations() {
             className="text-2xl font-medium leading-tight tracking-tight text-neutral-900 sm:text-4xl"
             style={{ fontFamily: SERIF }}
           >
-            Popular holiday packages
+            {COPY.heading}
           </h2>
           <p className="mt-2 text-sm leading-relaxed text-neutral-600 sm:text-base">
-            Flights, stays and sightseeing included. Prices are per person.
+            {COPY.body}
           </p>
         </div>
         <div className="flex shrink-0 gap-2">
-          <button type="button" onClick={() => scrollByCard(-1)} aria-label="Previous packages" className={arrowClass}>
+          <button
+            type="button"
+            onClick={() => scrollByCard(-1)}
+            aria-label="Show previous holiday packages"
+            className={arrowClass}
+          >
             <ChevronLeft size={18} aria-hidden="true" />
           </button>
-          <button type="button" onClick={() => scrollByCard(1)} aria-label="Next packages" className={arrowClass}>
+          <button
+            type="button"
+            onClick={() => scrollByCard(1)}
+            aria-label="Show next holiday packages"
+            className={arrowClass}
+          >
             <ChevronRight size={18} aria-hidden="true" />
           </button>
         </div>
@@ -68,12 +105,13 @@ export default function PopularDestinations() {
           >
             <Link
               href={`/packages/${pkg.slug}`}
+              aria-label={`${pkg.title}, ${pkg.duration}, ${pkg.price} per person`}
               className="group block rounded-2xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-neutral-900"
             >
               <div className="relative aspect-square overflow-hidden rounded-2xl bg-neutral-200">
                 <Image
                   src={pkg.images?.[0] || "/placeholder.jpg"}
-                  alt={`${pkg.title} holiday package`}
+                  alt={`${pkg.title} tour package in ${pkg.location}, ${pkg.duration}`}
                   fill
                   sizes="(min-width: 1024px) 230px, (min-width: 640px) 210px, 50vw"
                   className="object-cover transition-transform duration-500 ease-out group-hover:scale-105"

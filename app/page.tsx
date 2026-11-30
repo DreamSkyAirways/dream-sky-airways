@@ -14,46 +14,38 @@ import WhyChooseUs from "@/components/homePage/WhyChooseUs";
 
 export default function Home() {
   return (
-    <>
-      {/* Dark hero section */}
-      <div className="relative w-full desktop-safe-mobile bg-slate-50 text-white">
-        {/* Full-bleed Interactive Hero Showcase Slider */}
+    <main className="min-h-screen w-full overflow-x-hidden bg-slate-50">
+      {/* Hero + Booking Search */}
+      <section className="relative w-full text-white">
         <HeroShowcase />
-
-        {/* Set Destinations Search Card with Dark Theme */}
         <DarkBookingSearch />
-      </div>
+      </section>
 
-      {/* Marquee Banner between Dark Booking Search and Popular Destinations */}
+      {/* Marquee */}
       <AirwaysMarquee />
 
-      {/* Light section below hero */}
-      <div className="bg-white text-gray-900 rounded-xl">
-        <div>
-          <PopularDestinations />
-        </div>
-        <div className="mt-4 sm:mt-2">
+      {/* Rest of the page */}
+      <section className="bg-white text-gray-900">
+        <PopularDestinations />
+
+        <div className="mt-4 sm:mt-6">
           <FeaturedPackages />
         </div>
-        <div className="mt-8 sm:mt-10">
+
+        <div className="mt-8 sm:mt-12">
           <WhyChooseUs />
         </div>
-        <div className="mt-8 sm:mt-10">
+
+        <div className="mt-8 sm:mt-12">
           <Statistics />
         </div>
-        <div>
-          {/* <AirlineSlider /> */}
-        </div>
-        <div>
-          <CustomersSaying />
-        </div>
-        <div>
-          <FAQSection />
-        </div>
-        <div>
-          <ContactCTA />
-        </div>
-      </div>
-    </>
+
+        {/* <AirlineSlider /> */}
+
+        <CustomersSaying />
+        <FAQSection />
+        <ContactCTA />
+      </section>
+    </main>
   );
 }

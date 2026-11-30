@@ -1,8 +1,8 @@
 "use client";
 
-import React, { useState, useEffect, useRef } from "react";
-import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
-import { Destination, destinationsData } from "@/app/data/destinations";
+import React, {useState, useEffect, useRef} from "react";
+import {motion, AnimatePresence, useReducedMotion} from "framer-motion";
+import {Destination, destinationsData} from "@/app/data/destinations";
 
 interface HeroShowcaseProps {
   destinations?: Destination[];
@@ -38,7 +38,7 @@ export default function HeroShowcase({
     if (destinations.length < 2) return;
     const t = setTimeout(
       () => setCurrentIndex((i) => (i + 1) % destinations.length),
-      AUTOPLAY_MS
+      AUTOPLAY_MS,
     );
     return () => clearTimeout(t);
   }, [currentIndex, destinations.length]);
@@ -64,10 +64,10 @@ export default function HeroShowcase({
       <AnimatePresence mode="popLayout">
         <motion.div
           key={active.id}
-          initial={{ opacity: 0, scale: reduceMotion ? 1 : 1.05 }}
-          animate={{ opacity: 1, scale: 1 }}
-          exit={{ opacity: 0 }}
-          transition={{ duration: 1, ease: [0.25, 1, 0.5, 1] }}
+          initial={{opacity: 0, scale: reduceMotion ? 1 : 1.05}}
+          animate={{opacity: 1, scale: 1}}
+          exit={{opacity: 0}}
+          transition={{duration: 1, ease: [0.25, 1, 0.5, 1]}}
           className="absolute inset-0"
         >
           <img
@@ -83,27 +83,33 @@ export default function HeroShowcase({
       {/* Single scrim: darker at bottom where the text sits */}
       <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-black/35" />
 
-      <div className="relative z-10 mx-auto flex h-full min-h-[640px] w-full max-w-[1600px] flex-col justify-end gap-10 px-5 pb-8 pt-32 sm:px-10 lg:min-h-[720px] lg:flex-row lg:items-end lg:justify-between lg:gap-16 lg:px-14 lg:pb-14">
+      <div className="relative z-10 mx-auto flex h-full min-h-[640px] w-full max-w-[1600px] flex-col justify-end gap-10 px-5 pb-8 pt-32 sm:px-10 lg:min-h-[720px] lg:flex-row lg:items-end lg:justify-between lg:gap-16 lg:px-14 lg:pb-35">
         {/* Text */}
-        <div className="max-w-2xl" aria-live="polite">
+        <h1 className="sr-only">
+          Explore India's Best Destinations and Tour Packages
+        </h1>
+
+        <div className="max-w-4xl" aria-live="polite">
           <AnimatePresence mode="wait">
             <motion.div
               key={active.id}
-              initial={{ opacity: 0, y: reduceMotion ? 0 : 18 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.5 }}
+              initial={{opacity: 0, y: reduceMotion ? 0 : 18}}
+              animate={{opacity: 1, y: 0}}
+              exit={{opacity: 0}}
+              transition={{duration: 0.5}}
             >
               <p className="mb-3 text-base text-white/80 sm:text-lg">
                 {active.location}
               </p>
-              <h1
+              <h2
                 className="text-5xl font-medium leading-[0.95] tracking-tight sm:text-7xl lg:text-8xl"
-                style={{ fontFamily: "'Fraunces', 'Iowan Old Style', Georgia, serif" }}
+                style={{
+                  fontFamily: "'Fraunces', 'Iowan Old Style', Georgia, serif",
+                }}
               >
                 {active.title}
-              </h1>
-              <p className="mt-6 max-w-md text-base leading-relaxed text-white/80 line-clamp-3">
+              </h2>
+              <p className="mt-6 max-w-md text-lg leading-relaxed text-white/80 line-clamp-3">
                 {active.description}
               </p>
             </motion.div>
@@ -128,11 +134,16 @@ export default function HeroShowcase({
                     onClick={() => setCurrentIndex(index)}
                     aria-current={isActive}
                     className={`group relative flex w-56 items-center gap-3 rounded-lg p-2 text-left transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white lg:w-full ${
-                      isActive ? "bg-white/15 backdrop-blur-md" : "hover:bg-white/10"
+                      isActive
+                        ? "bg-white/15 backdrop-blur-md"
+                        : "hover:bg-white/10"
                     }`}
                   >
                     <img
-                      src={getCloudinaryUrl(item.image, "f_auto,q_auto,w_160,h_160,c_fill")}
+                      src={getCloudinaryUrl(
+                        item.image,
+                        "f_auto,q_auto,w_160,h_160,c_fill",
+                      )}
                       alt=""
                       className="h-12 w-12 shrink-0 rounded-md object-cover"
                       loading="lazy"
@@ -157,9 +168,12 @@ export default function HeroShowcase({
                         <motion.span
                           key={`progress-${currentIndex}`}
                           className="block h-full bg-white"
-                          initial={{ width: reduceMotion ? "100%" : "0%" }}
-                          animate={{ width: "100%" }}
-                          transition={{ duration: AUTOPLAY_MS / 1000, ease: "linear" }}
+                          initial={{width: reduceMotion ? "100%" : "0%"}}
+                          animate={{width: "100%"}}
+                          transition={{
+                            duration: AUTOPLAY_MS / 1000,
+                            ease: "linear",
+                          }}
                         />
                       </span>
                     )}

@@ -1,10 +1,10 @@
 "use client";
 
-import { useEffect, useState, useRef } from "react";
-import { FaChevronLeft, FaChevronRight } from "react-icons/fa";
-import { FaQuoteRight } from "react-icons/fa";
-import { Star } from "lucide-react";
-import { motion } from "framer-motion";
+import { useEffect, useState } from "react";
+import Image from "next/image";
+import { ChevronLeft, ChevronRight, Star, MapPin } from "lucide-react";
+
+const SERIF = "'Fraunces', 'Iowan Old Style', Georgia, serif";
 
 interface Testimonial {
   id: number;
@@ -12,6 +12,7 @@ interface Testimonial {
   role: string;
   image: string;
   review: string;
+  rating?: number;
 }
 
 const testimonials: Testimonial[] = [
@@ -57,185 +58,166 @@ const testimonials: Testimonial[] = [
   },
 ];
 
+/**
+ * Layout: left = heading + arrows, right = one big quote,
+ * below it a row of reviewer chips to jump between reviews.
+ * Saare reviews HTML mein hamesha maujood hain (sirf active dikhta hai),
+ * to crawler aur screen reader sab padh sakte hain.
+ */
 export default function CustomersSaying() {
-  const [currentIndex, setCurrentIndex] = useState(0);
+  const [current, setCurrent] = useState(0);
+  const [paused, setPaused] = useState(false);
 
-  const nextSlide = () => {
-    setCurrentIndex((prev) =>
-      prev === testimonials.length - 1 ? 0 : prev + 1
-    );
-  };
+  const next = () => setCurrent((p) => (p === testimonials.length - 1 ? 0 : p + 1));
+  const prev = () => setCurrent((p) => (p === 0 ? testimonials.length - 1 : p - 1));
 
-  const prevSlide = () => {
-    setCurrentIndex((prev) =>
-      prev === 0 ? testimonials.length - 1 : prev - 1
-    );
-  };
-
+  // Auto-advance: hover/focus par ruk jata hai, reduced-motion par band
   useEffect(() => {
-    const interval = setInterval(() => {
-      nextSlide();
-    }, 5000);
+    if (paused) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const id = setInterval(next, 7000);
+    return () => clearInterval(id);
+  }, [paused]);
 
-    return () => clearInterval(interval);
-  }, []);
+  const arrow =
+    "flex h-11 w-11 items-center justify-center rounded-full border border-orange-900/30 text-orange-950 transition-colors hover:bg-orange-950 hover:text-orange-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-950";
 
   return (
-    <section className="py-16 sm:py-24 bg-white px-4 sm:px-8 lg:px-12 max-w-[1700px] mx-auto">
-      <div className="container mx-auto">
-
-        {/* Centered Title Header */}
-        <div className="text-center mb-6 sm:mb-10">
-          <p className="text-2xl sm:text-2xl font-light tracking-wide text-gray-600 mb-1">
-            What Our
-          </p>
-          <div className="flex flex-wrap items-center justify-center gap-x-3 sm:gap-x-8 gap-y-1 py-1">
-            {/* TRAVELERS */}
-            <div className="flex items-center gap-0.5 sm:gap-2">
-              {"TRAVELERS".split("").map((letter, idx) => (
-                <motion.span
-                  key={idx}
-                  animate={{
-                    rotateX: [0, 360],
-                  }}
-                  transition={{
-                    duration: 1.5,
-                    repeat: Infinity,
-                    repeatDelay: 3.5,
-                    delay: idx * 0.08,
-                    ease: [0.45, 0.05, 0.25, 0.95],
-                  }}
-                  whileHover={{
-                    rotateX: 180,
-                    scale: 1.25,
-                    transition: { duration: 0.4 },
-                  }}
-                  className="text-2xl xs:text-3xl sm:text-6xl font-extrabold text-red-600 tracking-tight inline-block cursor-pointer select-none will-change-transform"
-                  style={{ transformStyle: "preserve-3d" }}
-                >
-                  {letter}
-                </motion.span>
-              ))}
+    <section
+      aria-labelledby="reviews-heading"
+      className="mx-auto w-full max-w-[1700px] px-4 py-12 sm:px-8 sm:py-20 lg:px-12 xl:px-16"
+    >
+      <div
+        className="rounded-3xl bg-orange-100 px-6 py-12 text-orange-950 sm:px-12 sm:py-16 lg:px-16 lg:py-20"
+        onMouseEnter={() => setPaused(true)}
+        onMouseLeave={() => setPaused(false)}
+        onFocus={() => setPaused(true)}
+        onBlur={() => setPaused(false)}
+      >
+        <div className="grid gap-10 lg:grid-cols-12 lg:gap-16">
+          {/* Left: heading + controls */}
+          <div className="flex flex-col justify-between lg:col-span-4">
+            <div>
+              <h2
+                id="reviews-heading"
+                className="text-3xl font-medium leading-tight tracking-tight sm:text-4xl lg:text-5xl"
+                style={{ fontFamily: SERIF }}
+              >
+                What travellers say after booking flights, hotels and holidays
+                with us
+              </h2>
+              <p className="mt-4 max-w-sm text-base leading-relaxed text-orange-950/70">
+                Real feedback from guests in Delhi, Mumbai, Bangalore, Goa and
+                Pune.
+              </p>
             </div>
 
-            {/* SAY */}
-            <div className="flex items-center gap-0.5 sm:gap-2">
-              {"SAY".split("").map((letter, idx) => (
-                <motion.span
-                  key={idx + 9}
-                  animate={{
-                    rotateX: [0, 360],
-                  }}
-                  transition={{
-                    duration: 1.5,
-                    repeat: Infinity,
-                    repeatDelay: 3.5,
-                    delay: (idx + 9) * 0.08,
-                    ease: [0.45, 0.05, 0.25, 0.95],
-                  }}
-                  whileHover={{
-                    rotateX: 180,
-                    scale: 1.25,
-                    transition: { duration: 0.4 },
-                  }}
-                  className="text-2xl xs:text-3xl sm:text-6xl font-extrabold text-gray-900 tracking-tight inline-block cursor-pointer select-none will-change-transform"
-                  style={{ transformStyle: "preserve-3d" }}
-                >
-                  {letter}
-                </motion.span>
-              ))}
+            <div className="mt-8 flex items-center gap-3 lg:mt-0">
+              <button type="button" onClick={prev} aria-label="Show previous review" className={arrow}>
+                <ChevronLeft size={18} aria-hidden="true" />
+              </button>
+              <button type="button" onClick={next} aria-label="Show next review" className={arrow}>
+                <ChevronRight size={18} aria-hidden="true" />
+              </button>
+              <p className="ml-2 text-sm tabular-nums text-orange-950/60" aria-live="polite">
+                {current + 1} / {testimonials.length}
+              </p>
             </div>
           </div>
-        </div>
 
-        {/* Navigation Buttons Row */}
-        <div className="flex justify-end gap-2 mb-3 sm:mb-4 max-w-5xl mx-auto">
-          <button
-            onClick={prevSlide}
-            className="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-gray-100 hover:bg-black hover:text-white text-gray-800 flex items-center justify-center transition-all duration-300 shadow-sm cursor-pointer"
-            aria-label="Previous Testimonial"
-          >
-            <FaChevronLeft size={12} className="sm:w-3.5 sm:h-3.5" />
-          </button>
-          <button
-            onClick={nextSlide}
-            className="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-gray-100 hover:bg-black hover:text-white text-gray-800 flex items-center justify-center transition-all duration-300 shadow-sm cursor-pointer"
-            aria-label="Next Testimonial"
-          >
-            <FaChevronRight size={12} className="sm:w-3.5 sm:h-3.5" />
-          </button>
-        </div>
-
-        {/* Slider Card */}
-        <div className="max-w-5xl mx-auto relative overflow-hidden">
-          <div
-            className="flex transition-transform duration-700 ease-in-out"
-            style={{
-              transform: `translateX(-${currentIndex * 100}%)`,
-            }}
-          >
-            {testimonials.map((item) => (
-              <div key={item.id} className="min-w-full px-1 sm:px-2">
-                <div className="relative bg-gray-50/80 border border-gray-100 rounded-2xl sm:rounded-3xl p-5 sm:p-12 shadow-sm hover:shadow-md transition-all">
-                  {/* Red Decorative Quote Icon */}
-                  <div className="absolute top-4 right-5 sm:top-6 sm:right-8 text-red-500/25 pointer-events-none">
-                    <FaQuoteRight className="w-8 h-8 sm:w-14 sm:h-14" />
-                  </div>
-
-                  {/* 5-Star Rating */}
-                  <div className="flex gap-1 sm:gap-1.5 mb-3 sm:mb-6">
-                    {[1, 2, 3, 4, 5].map((star) => (
-                      <Star
-                        key={star}
-                        size={14}
-                        className="text-amber-400 fill-amber-400 sm:w-[18px] sm:h-[18px]"
-                      />
-                    ))}
-                  </div>
-
-                  {/* Review Text */}
-                  <p className="text-gray-700 text-sm sm:text-2xl font-medium leading-relaxed mb-4 sm:mb-8 max-w-3xl relative z-10">
-                    "{item.review}"
-                  </p>
-
-                  {/* User Profile Footer */}
-                  <div className="flex items-center gap-3 sm:gap-4 pt-3 sm:pt-4 border-t border-gray-200/60">
-                    <img
-                      src={item.image}
-                      alt={item.name}
-                      className="w-10 h-10 sm:w-14 sm:h-14 rounded-full object-cover border-2 border-gray-200 shadow-sm"
-                    />
-
-                    <div>
-                      <h3 className="font-extrabold text-sm sm:text-lg text-gray-900">
-                        {item.name}
-                      </h3>
-
-                      <span className="text-[10px] sm:text-xs font-semibold px-2.5 py-0.5 sm:px-3 sm:py-1 rounded-full bg-gray-200/80 text-gray-700 inline-block mt-0.5">
-                        📍 {item.role}
-                      </span>
+          {/* Right: quote + reviewer chips */}
+          <div className="lg:col-span-8">
+            {/* Saare quotes ek hi grid cell mein; height barabar rehti hai */}
+            <div className="grid">
+              {testimonials.map((item, i) => {
+                const active = i === current;
+                return (
+                  <figure
+                    key={item.id}
+                    aria-hidden={!active}
+                    className={`col-start-1 row-start-1 transition-opacity duration-500 motion-reduce:transition-none ${
+                      active ? "opacity-100" : "pointer-events-none opacity-0"
+                    }`}
+                  >
+                    <div
+                      className="flex gap-1"
+                      role="img"
+                      aria-label={`${item.rating ?? 5} out of 5 stars`}
+                    >
+                      {Array.from({ length: 5 }).map((_, s) => (
+                        <Star
+                          key={s}
+                          size={18}
+                          aria-hidden="true"
+                          className={
+                            s < (item.rating ?? 5)
+                              ? "fill-orange-600 text-orange-600"
+                              : "text-orange-900/30"
+                          }
+                        />
+                      ))}
                     </div>
-                  </div>
-                </div>
-              </div>
-            ))}
+
+                    <blockquote
+                      className="mt-6 text-2xl font-medium leading-snug sm:text-4xl"
+                      style={{ fontFamily: SERIF }}
+                    >
+                      <p>&ldquo;{item.review}&rdquo;</p>
+                    </blockquote>
+
+                    <figcaption className="mt-8 flex items-center gap-4">
+                      <Image
+                        src={item.image}
+                        alt={`${item.name}, traveller from ${item.role}`}
+                        width={56}
+                        height={56}
+                        className="h-14 w-14 rounded-full object-cover ring-2 ring-orange-50"
+                      />
+                      <div>
+                        <p className="text-base font-semibold sm:text-lg">{item.name}</p>
+                        <p className="mt-0.5 flex items-center gap-1 text-sm text-orange-950/70">
+                          <MapPin size={14} aria-hidden="true" />
+                          {item.role}
+                        </p>
+                      </div>
+                    </figcaption>
+                  </figure>
+                );
+              })}
+            </div>
+
+            {/* Reviewer chips */}
+            <ul className="mt-10 flex flex-wrap gap-2 border-t border-orange-900/20 pt-6">
+              {testimonials.map((item, i) => {
+                const active = i === current;
+                return (
+                  <li key={item.id}>
+                    <button
+                      type="button"
+                      onClick={() => setCurrent(i)}
+                      aria-pressed={active}
+                      aria-label={`Show review by ${item.name} from ${item.role}`}
+                      className={`flex items-center gap-2 rounded-full border py-1.5 pl-1.5 pr-4 text-sm font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-950 ${
+                        active
+                          ? "border-orange-950 bg-orange-950 text-orange-50"
+                          : "border-orange-900/25 text-orange-950 hover:border-orange-950"
+                      }`}
+                    >
+                      <Image
+                        src={item.image}
+                        alt=""
+                        width={28}
+                        height={28}
+                        className="h-7 w-7 rounded-full object-cover"
+                      />
+                      {item.name.split(" ")[0]}
+                    </button>
+                  </li>
+                );
+              })}
+            </ul>
           </div>
         </div>
-
-        {/* Pagination Dots */}
-        <div className="flex justify-center gap-2 mt-8">
-          {testimonials.map((_, index) => (
-            <button
-              key={index}
-              onClick={() => setCurrentIndex(index)}
-              className={`h-2.5 rounded-full transition-all duration-300 cursor-pointer ${currentIndex === index
-                  ? "bg-black w-8"
-                  : "bg-gray-200 w-2.5 hover:bg-gray-300"
-                }`}
-            />
-          ))}
-        </div>
-
       </div>
     </section>
   );

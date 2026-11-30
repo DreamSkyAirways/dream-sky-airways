@@ -7,11 +7,33 @@ import { ChevronLeft, ChevronRight, Star, MapPin } from "lucide-react";
 import { featuredHotels } from "@/components/data/featuredPackages";
 
 const SERIF = "'Fraunces', 'Iowan Old Style', Georgia, serif";
+const SITE_URL = "https://www.yourdomain.com"; // apna real domain daalo
 
 /**
- * Hotels slider. Landscape photo, details underneath, price on the right.
- * Same header and arrow style as the packages section; no auto-slide.
+ * SEO notes
+ * - h2 mein "hotels" + "book" jaise search keywords hain.
+ * - Paragraph batata hai ki card par kya dikhega (rating, location, starting price).
+ * - Har image ka alt alag hai (hotel ka naam + location).
+ * - Link ke aria-label mein rating aur price hai.
+ * - JSON-LD mein hotels ki ItemList hai.
  */
+const COPY = {
+  heading: "Book top-rated hotels in India's most visited destinations",
+  body: "Start with the guest rating, check where the property sits, and compare the starting nightly price. Each hotel below opens a page with photos, rooms and booking options.",
+};
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  name: "Featured hotels",
+  itemListElement: featuredHotels.map((hotel, i) => ({
+    "@type": "ListItem",
+    position: i + 1,
+    name: hotel.title,
+    url: `${SITE_URL}/hotels/${hotel.slug}`,
+  })),
+};
+
 const FeaturedPackages = () => {
   const sliderRef = useRef<HTMLUListElement>(null);
 
@@ -34,6 +56,11 @@ const FeaturedPackages = () => {
       aria-labelledby="featured-hotels-heading"
       className="mx-auto w-full max-w-[1700px] bg-neutral-50 px-4 py-12 sm:px-8 sm:py-16 lg:px-12 xl:px-16"
     >
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
+
       <div className="mb-6 flex items-end justify-between gap-4 sm:mb-8">
         <div className="max-w-xl">
           <h2
@@ -41,17 +68,27 @@ const FeaturedPackages = () => {
             className="text-2xl font-medium leading-tight tracking-tight text-neutral-900 sm:text-4xl"
             style={{ fontFamily: SERIF }}
           >
-            Handpicked hotels for every kind of stay
+            {COPY.heading}
           </h2>
           <p className="mt-2 text-sm leading-relaxed text-neutral-600 sm:text-base">
-            Comfortable rooms, good locations and guest-rated service.
+            {COPY.body}
           </p>
         </div>
         <div className="flex shrink-0 gap-2">
-          <button type="button" onClick={() => scrollByCard(-1)} aria-label="Previous hotels" className={arrowClass}>
+          <button
+            type="button"
+            onClick={() => scrollByCard(-1)}
+            aria-label="Show previous hotels"
+            className={arrowClass}
+          >
             <ChevronLeft size={18} aria-hidden="true" />
           </button>
-          <button type="button" onClick={() => scrollByCard(1)} aria-label="Next hotels" className={arrowClass}>
+          <button
+            type="button"
+            onClick={() => scrollByCard(1)}
+            aria-label="Show next hotels"
+            className={arrowClass}
+          >
             <ChevronRight size={18} aria-hidden="true" />
           </button>
         </div>
@@ -68,12 +105,13 @@ const FeaturedPackages = () => {
           >
             <Link
               href={`/hotels/${hotel.slug}`}
+              aria-label={`${hotel.title} in ${hotel.location}, rated ${hotel.rating || "4.8"}, from ${hotel.price}`}
               className="group block overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-neutral-200 transition-shadow hover:shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-900"
             >
               <div className="relative aspect-[4/3] overflow-hidden bg-neutral-200">
                 <Image
                   src={hotel.images?.[0] || "/placeholder.jpg"}
-                  alt={`${hotel.title} hotel`}
+                  alt={`${hotel.title}, a hotel in ${hotel.location}`}
                   fill
                   sizes="(min-width: 1024px) 310px, (min-width: 640px) 290px, 78vw"
                   className="object-cover transition-transform duration-500 ease-out group-hover:scale-105"
@@ -98,7 +136,7 @@ const FeaturedPackages = () => {
                   <span className="truncate">{hotel.location}</span>
                 </p>
                 <p className="mt-3 border-t border-neutral-200 pt-3 text-sm text-neutral-600">
-                  From{" "}
+                  Starting at{" "}
                   <span className="text-lg font-semibold text-neutral-900">{hotel.price}</span>
                 </p>
               </div>

@@ -1,165 +1,193 @@
 "use client";
 
-import {
-    Award,
-    MapPinned,
-    Plane,
-    Users
-} from "lucide-react";
+import { Award, MapPinned, Plane, Users, ChevronDown } from "lucide-react";
 import { useState } from "react";
 
+const SERIF = "'Fraunces', 'Iowan Old Style', Georgia, serif";
+
+/**
+ * SEO notes
+ * - Letter-by-letter animation hata diya. Screen reader aur crawler ko
+ *   "O U R A C H I E V..." jaisa alag-alag letters dikhte the. Ab ek asli h2 hai.
+ * - Stats <dl> mein hain (value + label ka proper relation).
+ * - FAQ ke jawab HTML mein hamesha maujood hain, aur FAQPage JSON-LD bhi hai.
+ * - Sirf wahi numbers aur claims rakho jo sach hon.
+ */
 const stats = [
   {
     icon: Users,
     value: "10K+",
-    label: "Happy Travelers",
-    subtext: "Satisfied customers across India & abroad",
+    label: "Travellers booked with us",
+    subtext: "Families, couples and groups, in India and abroad",
   },
   {
     icon: Plane,
     value: "500+",
-    label: "Tour Packages",
-    subtext: "Handcrafted flight & holiday deals",
+    label: "Holiday packages to choose from",
+    subtext: "Flight and hotel combinations at different budgets",
   },
   {
     icon: MapPinned,
     value: "50+",
-    label: "Destinations",
-    subtext: "Top domestic & international locations",
+    label: "Destinations covered",
+    subtext: "From hill stations and beaches to Dubai and Bangkok",
   },
   {
     icon: Award,
     value: "99%",
-    label: "Satisfaction Rate",
-    subtext: "Positive ratings & repeat bookings",
+    label: "Guests rated their trip positively",
+    subtext: "Based on post-trip feedback and repeat bookings",
   },
 ];
 
 const faqs = [
   {
-    question: "Do you provide customized tour packages?",
+    question: "Can you build a holiday package around my dates and budget?",
     answer:
-      "Yes, we create customized domestic and international tour packages tailored to your preferences, schedule, and budget.",
+      "Yes. Share your travel dates, number of travellers and a rough budget, and we will put together a domestic or international itinerary that fits, including flights, hotels and sightseeing.",
   },
   {
-    question: "Can I book flights and hotels separately?",
+    question: "Is it possible to book only a flight or only a hotel?",
     answer:
-      "Absolultely! We offer standalone flight tickets, individual hotel reservations, or complete bundled vacation packages.",
+      "Yes. You can buy a flight ticket or a hotel room on its own, or combine them into a package when you want everything under one booking.",
   },
   {
-    question: "Do you offer group and corporate discounts?",
+    question: "Do you have special rates for groups and corporate travel?",
     answer:
-      "Yes, special discounted rates are available for corporate travel, family reunions, and large group bookings.",
+      "Yes. Family reunions, office trips and large groups can get discounted rates. Send us the group size and dates to receive a quote.",
   },
   {
-    question: "Is customer support available 24/7 during my trip?",
+    question: "Who do I contact if my plans change during the trip?",
     answer:
-      "Yes, our dedicated travel support team is available round the clock to assist you before, during, and after your trip.",
+      "Our support team can help before, during and after your journey. Use the phone or chat details on your booking confirmation to reach them.",
   },
 ];
 
-import { motion } from "framer-motion";
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: faqs.map((f) => ({
+    "@type": "Question",
+    name: f.question,
+    acceptedAnswer: { "@type": "Answer", text: f.answer },
+  })),
+};
 
 const Statistics = () => {
-  const [active, setActive] = useState<number | null>(0);
+  const [open, setOpen] = useState<number | null>(0);
 
   return (
-    <section className="py-12 sm:py-20 bg-white text-gray-900 px-4 sm:px-8 lg:px-12 max-w-[1700px] mx-auto">
-      <div className="container mx-auto">
+    <section
+      aria-labelledby="stats-heading"
+      className="mx-auto w-full max-w-[1700px] px-4 py-12 sm:px-8 sm:py-20 lg:px-12 xl:px-16"
+    >
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
 
-        {/* Centered Title Header */}
-        <div className="text-center mb-8 sm:mb-10">
-          <div className="flex flex-wrap items-center justify-center gap-x-3 sm:gap-x-10 gap-y-1 py-1">
-            {/* OUR */}
-            <div className="flex items-center gap-0.5 sm:gap-3">
-              {"OUR".split("").map((letter, idx) => (
-                <motion.span
-                  key={idx}
-                  animate={{
-                    rotateX: [0, 360],
-                  }}
-                  transition={{
-                    duration: 1.5,
-                    repeat: Infinity,
-                    repeatDelay: 3.5,
-                    delay: idx * 0.08,
-                    ease: [0.45, 0.05, 0.25, 0.95],
-                  }}
-                  whileHover={{
-                    rotateX: 180,
-                    scale: 1.25,
-                    transition: { duration: 0.4 },
-                  }}
-                  className="text-2xl xs:text-3xl sm:text-7xl font-extrabold text-red-600 tracking-tight inline-block cursor-pointer select-none will-change-transform"
-                  style={{ transformStyle: "preserve-3d" }}
-                >
-                  {letter}
-                </motion.span>
-              ))}
-            </div>
-
-            {/* ACHIEVEMENTS */}
-            <div className="flex items-center gap-0.5 sm:gap-3">
-              {"ACHIEVEMENTS".split("").map((letter, idx) => (
-                <motion.span
-                  key={idx + 3}
-                  animate={{
-                    rotateX: [0, 360],
-                  }}
-                  transition={{
-                    duration: 1.5,
-                    repeat: Infinity,
-                    repeatDelay: 3.5,
-                    delay: (idx + 3) * 0.08,
-                    ease: [0.45, 0.05, 0.25, 0.95],
-                  }}
-                  whileHover={{
-                    rotateX: 180,
-                    scale: 1.25,
-                    transition: { duration: 0.4 },
-                  }}
-                  className="text-2xl xs:text-3xl sm:text-7xl font-extrabold text-gray-900 tracking-tight inline-block cursor-pointer select-none will-change-transform"
-                  style={{ transformStyle: "preserve-3d" }}
-                >
-                  {letter}
-                </motion.span>
-              ))}
-            </div>
-          </div>
+      <div className="rounded-3xl bg-stone-100 px-6 py-12 text-stone-900 sm:px-12 sm:py-16 lg:px-16 lg:py-20">
+        {/* Heading + intro */}
+        <div className="grid gap-5 lg:grid-cols-2 lg:items-end lg:gap-16">
+          <h2
+            id="stats-heading"
+            className="text-3xl font-medium leading-tight tracking-tight sm:text-5xl"
+            style={{ fontFamily: SERIF }}
+          >
+            10,000+ travellers have booked flights and holidays with us
+          </h2>
+          <p className="max-w-xl text-base leading-relaxed text-stone-600">
+            Numbers do not plan a trip, but they show what you can expect:
+            a wide choice of packages, destinations across India and abroad,
+            and guests who come back to book again.
+          </p>
         </div>
 
-        {/* Statistics Grid - 4 Boxes in 2 Rows on Mobile */}
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6">
-          {stats.map((item, index) => {
-            const Icon = item.icon;
-
-            return (
-              <div
-                key={index}
-                className="group bg-gray-50/80 border border-gray-100 rounded-2xl sm:rounded-3xl p-4 sm:p-8 text-center transition-all duration-300 hover:border-red-200 hover:bg-white hover:shadow-xl hover:-translate-y-1.5"
+        {/* Stats */}
+        <dl className="mt-12 grid grid-cols-2 gap-y-10 lg:mt-16 lg:grid-cols-4">
+          {stats.map(({ icon: Icon, value, label, subtext }, i) => (
+            <div
+              key={label}
+              className={`px-4 sm:px-8 ${
+                i % 2 === 1 ? "border-l border-stone-300" : ""
+              } ${i > 0 ? "lg:border-l lg:border-stone-300" : ""} ${
+                i === 0 ? "pl-0 sm:pl-0 lg:pl-0" : ""
+              }`}
+            >
+              <Icon className="h-6 w-6 text-indigo-700" aria-hidden="true" />
+              <dd
+                className="mt-4 text-4xl font-semibold tracking-tight text-stone-900 sm:text-6xl"
+                style={{ fontFamily: SERIF }}
               >
-                <div className="w-10 h-10 sm:w-14 sm:h-14 mx-auto rounded-full border border-red-400 text-red-500 bg-red-50/60 flex items-center justify-center mb-3 sm:mb-5 group-hover:scale-110 transition-transform">
-                  <Icon className="w-5 h-5 sm:w-7 sm:h-7 text-red-500" />
-                </div>
+                {value}
+              </dd>
+              <dt className="mt-2 text-sm font-semibold text-stone-900 sm:text-base">
+                {label}
+              </dt>
+              <dd className="mt-1 text-xs leading-relaxed text-stone-600 sm:text-sm">
+                {subtext}
+              </dd>
+            </div>
+          ))}
+        </dl>
 
-                <h3 className="text-2xl sm:text-5xl font-extrabold text-gray-900 tracking-tight">
-                  {item.value}
-                </h3>
+        {/* FAQ */}
+        <div className="mt-14 grid gap-8 border-t border-stone-300 pt-12 lg:mt-20 lg:grid-cols-12 lg:gap-16 lg:pt-16">
+          <div className="lg:col-span-4">
+            <h3
+              className="text-2xl font-medium leading-tight tracking-tight sm:text-3xl"
+              style={{ fontFamily: SERIF }}
+            >
+              Questions travellers ask before booking
+            </h3>
+            <p className="mt-3 text-sm leading-relaxed text-stone-600 sm:text-base">
+              Quick answers on custom packages, separate bookings, group rates
+              and support.
+            </p>
+          </div>
 
-                <p className="text-gray-900 font-bold mt-1 sm:mt-2 text-xs sm:text-lg">
-                  {item.label}
-                </p>
-
-                <p className="text-gray-500 text-[10px] sm:text-xs mt-0.5 sm:mt-1 leading-relaxed">
-                  {item.subtext}
-                </p>
-              </div>
-            );
-          })}
+          <ul className="divide-y divide-stone-300 border-y border-stone-300 lg:col-span-8">
+            {faqs.map((faq, i) => {
+              const isOpen = open === i;
+              return (
+                <li key={faq.question}>
+                  <h4>
+                    <button
+                      type="button"
+                      aria-expanded={isOpen}
+                      aria-controls={`faq-panel-${i}`}
+                      id={`faq-btn-${i}`}
+                      onClick={() => setOpen(isOpen ? null : i)}
+                      className="flex w-full items-center justify-between gap-4 py-5 text-left text-base font-semibold text-stone-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-700 sm:text-lg"
+                    >
+                      {faq.question}
+                      <ChevronDown
+                        aria-hidden="true"
+                        className={`h-5 w-5 shrink-0 text-indigo-700 transition-transform duration-300 ${
+                          isOpen ? "rotate-180" : ""
+                        }`}
+                      />
+                    </button>
+                  </h4>
+                  <div
+                    id={`faq-panel-${i}`}
+                    role="region"
+                    aria-labelledby={`faq-btn-${i}`}
+                    className={`grid transition-all duration-300 ${
+                      isOpen
+                        ? "grid-rows-[1fr] pb-5 opacity-100"
+                        : "grid-rows-[0fr] opacity-0"
+                    }`}
+                  >
+                    <p className="overflow-hidden text-sm leading-relaxed text-stone-600 sm:text-base">
+                      {faq.answer}
+                    </p>
+                  </div>
+                </li>
+              );
+            })}
+          </ul>
         </div>
-
-       
-
       </div>
     </section>
   );
