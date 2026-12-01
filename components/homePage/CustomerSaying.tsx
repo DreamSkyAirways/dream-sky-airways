@@ -1,8 +1,8 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import {useEffect, useState} from "react";
 import Image from "next/image";
-import { ChevronLeft, ChevronRight, Star, MapPin } from "lucide-react";
+import {ChevronLeft, ChevronRight, Star, MapPin} from "lucide-react";
 
 const SERIF = "'Fraunces', 'Iowan Old Style', Georgia, serif";
 
@@ -68,8 +68,10 @@ export default function CustomersSaying() {
   const [current, setCurrent] = useState(0);
   const [paused, setPaused] = useState(false);
 
-  const next = () => setCurrent((p) => (p === testimonials.length - 1 ? 0 : p + 1));
-  const prev = () => setCurrent((p) => (p === 0 ? testimonials.length - 1 : p - 1));
+  const next = () =>
+    setCurrent((p) => (p === testimonials.length - 1 ? 0 : p + 1));
+  const prev = () =>
+    setCurrent((p) => (p === 0 ? testimonials.length - 1 : p - 1));
 
   // Auto-advance: hover/focus par ruk jata hai, reduced-motion par band
   useEffect(() => {
@@ -101,7 +103,7 @@ export default function CustomersSaying() {
               <h2
                 id="reviews-heading"
                 className="text-3xl font-medium leading-tight tracking-tight sm:text-4xl lg:text-5xl"
-                style={{ fontFamily: SERIF }}
+                style={{fontFamily: SERIF}}
               >
                 What travellers say after booking flights, hotels and holidays
                 with us
@@ -113,13 +115,26 @@ export default function CustomersSaying() {
             </div>
 
             <div className="mt-8 flex items-center gap-3 lg:mt-0">
-              <button type="button" onClick={prev} aria-label="Show previous review" className={arrow}>
+              <button
+                type="button"
+                onClick={prev}
+                aria-label="Show previous review"
+                className={arrow}
+              >
                 <ChevronLeft size={18} aria-hidden="true" />
               </button>
-              <button type="button" onClick={next} aria-label="Show next review" className={arrow}>
+              <button
+                type="button"
+                onClick={next}
+                aria-label="Show next review"
+                className={arrow}
+              >
                 <ChevronRight size={18} aria-hidden="true" />
               </button>
-              <p className="ml-2 text-sm tabular-nums text-orange-950/60" aria-live="polite">
+              <p
+                className="ml-2 text-sm tabular-nums text-orange-950/60"
+                aria-live="polite"
+              >
                 {current + 1} / {testimonials.length}
               </p>
             </div>
@@ -144,7 +159,7 @@ export default function CustomersSaying() {
                       role="img"
                       aria-label={`${item.rating ?? 5} out of 5 stars`}
                     >
-                      {Array.from({ length: 5 }).map((_, s) => (
+                      {Array.from({length: 5}).map((_, s) => (
                         <Star
                           key={s}
                           size={18}
@@ -160,7 +175,7 @@ export default function CustomersSaying() {
 
                     <blockquote
                       className="mt-6 text-2xl font-medium leading-snug sm:text-4xl"
-                      style={{ fontFamily: SERIF }}
+                      style={{fontFamily: SERIF}}
                     >
                       <p>&ldquo;{item.review}&rdquo;</p>
                     </blockquote>
@@ -174,7 +189,9 @@ export default function CustomersSaying() {
                         className="h-14 w-14 rounded-full object-cover ring-2 ring-orange-50"
                       />
                       <div>
-                        <p className="text-base font-semibold sm:text-lg">{item.name}</p>
+                        <p className="text-base font-semibold sm:text-lg">
+                          {item.name}
+                        </p>
                         <p className="mt-0.5 flex items-center gap-1 text-sm text-orange-950/70">
                           <MapPin size={14} aria-hidden="true" />
                           {item.role}

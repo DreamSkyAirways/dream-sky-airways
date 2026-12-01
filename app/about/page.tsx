@@ -1,4 +1,3 @@
-
 import type { Metadata } from "next";
 
 import AboutHero from "@/components/about/AboutHero";
@@ -8,36 +7,63 @@ import AirlineSlider from "@/components/about/SliderAbout";
 import { buildPageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "About Us | Dream Sky Airways – Your Travel Partner",
+  title: "About Dream Sky Airways | Best Domestic Tour Packages in India Since 2018",
   description:
-    "Discover Dream Sky Airways, your travel partner for holiday packages, flight bookings, hotel stays, visa assistance and memorable travel experiences across India and worldwide.",
+    "Since 2018, Dream Sky Airways has been winning trust of travellers across India. Book affordable domestic tour packages - Goa trip, Manali honeymoon package, Kashmir & Kerala tours, flights, hotels & visa support. 10,000+ happy travellers.",
   path: "/about",
   keywords: [
     "about Dream Sky Airways",
-    "tour and travel company in India",
-    "holiday packages India",
-    "travel agency India",
-    "flight and hotel booking",
-    "international holiday packages",
+    "Dream Sky Airways travel company",
+    "best domestic tour packages in India",
+    "domestic tour packages India",
+    "goa tour package",
+    "manali honeymoon package",
+    "kashmir tour package",
+    "kerala holiday package",
+    "travel agency in Noida",
+    "flight and hotel booking India",
     "visa assistance services",
-    "customized travel packages",
+    "customized trip planning",
   ],
 });
 
+// ✅ Sahi domain .in wala
 const siteUrl = "https://www.dreamskyairways.com";
 const aboutUrl = `${siteUrl}/about`;
 
 const aboutSchema = {
   "@context": "https://schema.org",
   "@type": "AboutPage",
-  name: "About Dream Sky Airways",
+  name: "About Dream Sky Airways | Best Domestic Tour Packages in India",
   url: aboutUrl,
   description:
-    "Discover Dream Sky Airways and our travel services, including holiday packages, flights, hotels, visa assistance and personalized travel experiences.",
+    "Since 2018, Dream Sky Airways offers best domestic tour packages in India - Goa, Manali, Kashmir, Kerala with flights, hotels, visa assistance and customized itineraries.",
   mainEntity: {
-    "@type": "Organization",
-    name: "Dream Sky Airways",
+    "@type": "TravelAgency",
+    name: "Dream Sky Airways Pvt. Ltd.",
     url: siteUrl,
+    foundingDate: "2018",
+    telephone: "+91-7291000329",
+    email: "info@dreamskyairways.com",
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: "A-Block, Sector 63, Noida",
+      addressLocality: "Noida",
+      addressRegion: "Uttar Pradesh",
+      postalCode: "201301",
+      addressCountry: "IN",
+    },
+    areaServed: "IN",
+    knowsAbout: [
+      "Domestic Tour Packages India",
+      "Goa Tour Package",
+      "Manali Honeymoon Package",
+      "Kashmir Tour Package",
+      "Kerala Holiday Package",
+      "Flight Booking",
+      "Hotel Booking",
+      "Visa Assistance",
+    ],
   },
 };
 
@@ -77,11 +103,12 @@ export default function AboutPage() {
         }}
       />
 
-      <main className="min-h-screen overflow-hidden bg-[#f7f9f6] text-[#183b35]">
+      {/* ✅ Website color se match kiya */}
+      <main className="min-h-screen overflow-hidden bg-[#EEF5F9] text-[#0F2742]">
         <AboutHero />
         <AboutSection />
         <WhatWeDo />
-        {/* <AirlineSlider /> */}
+        <AirlineSlider />
       </main>
     </>
   );

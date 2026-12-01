@@ -34,7 +34,7 @@ const socialLinks = [
   },
   {
     name: "LinkedIn",
-    href: "https://www.linkedin.com/in/dream-sky-airways-952379382",
+    href: "https://www.linkedin.com/in/dreamskyairwayspvtltd/",
     icon: Linkedin,
   },
 ];
