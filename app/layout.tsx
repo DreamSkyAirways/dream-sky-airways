@@ -26,10 +26,11 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.dreamskyairways.com"),
-  title: "Dream Sky Tours & Travels | Verified Tour & Travel Services in India",
+  title: "Dream Sky Airways | Best Domestic Tour Packages in India",
   description:
-    "Plan your perfect journey with Dream Sky Tours & Travels, a leading tour and travel company in India, offering holiday packages, hotels, buses, cabs, visa and travel insurance.",
+    "Plan your perfect journey with Dream Sky Airways, a leading tour and travel company in India, offering domestic tour packages, holiday packages, hotels, flights, buses, cabs, visa and travel insurance since 2018.",
   keywords: [
+    "Dream Sky Airways",
     "Dream Sky Tours & Travels",
     "dreamskyairways",
     "tour and travel company",
@@ -37,9 +38,14 @@ export const metadata: Metadata = {
     "best tour and travel company India",
     "holiday packages",
     "domestic tour packages",
+    "domestic tour packages in India",
+    "goa tour package",
+    "manali honeymoon package",
+    "kashmir tour package",
     "honeymoon packages India",
     "family holiday packages",
     "hotel booking India",
+    "flight booking India",
     "bus booking",
     "cab services",
     "visa services India",
@@ -67,17 +73,17 @@ export const metadata: Metadata = {
     "google-adsense-account": "ca-pub-3804438885787200",
   },
   openGraph: {
-    title: "Dream Sky Tours & Travels | Verified Tour & Travel Services in India",
+    title: "Dream Sky Airways | Best Domestic Tour Packages in India",
     description:
-      "Book holiday packages, hotels, and cabs with Dream Sky Tours & Travels - an authorized travel company in India providing reliable travel services.",
+      "Book domestic tour packages, holiday packages, hotels, flights and cabs with Dream Sky Airways - trusted travel company in India since 2018.",
     url: "https://www.dreamskyairways.com",
-    siteName: "Dream Sky Tours & Travels",
+    siteName: "Dream Sky Airways",
     images: [
       {
         url: "https://www.dreamskyairways.com/ogImage.webp",
         width: 1200,
         height: 630,
-        alt: "Dream Sky Tours & Travels",
+        alt: "Dream Sky Airways - Best Domestic Tour Packages in India",
       },
     ],
     locale: "en_IN",
@@ -85,9 +91,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Dream Sky Tours & Travels | Verified Tour & Travel Services in India",
+    title: "Dream Sky Airways | Best Domestic Tour Packages in India",
     description:
-      "Book holiday packages, hotels, and cabs with Dream Sky Tours & Travels - an authorized travel company in India.",
+      "Book domestic tour packages, holiday packages, hotels and flights with Dream Sky Airways - trusted since 2018.",
     images: ["https://www.dreamskyairways.com/ogImage.webp"],
   },
 };
