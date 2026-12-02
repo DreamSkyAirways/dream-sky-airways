@@ -1,11 +1,9 @@
-
 "use client";
 
 import { useEffect, useState } from "react";
 import type { FormEvent } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import {
-  Bus,
   Plane,
   Car,
   Compass,
@@ -295,9 +293,7 @@ type InquirySelection = {
 };
 
 export default function Details() {
-  const [expandedId, setExpandedId] = useState<string | null>(
-    "holiday-packages"
-  );
+  const [expandedId, setExpandedId] = useState<string | null>("holiday-packages");
   const [inquiry, setInquiry] = useState<InquirySelection | null>(null);
   const [submitting, setSubmitting] = useState(false);
 
@@ -309,7 +305,6 @@ export default function Details() {
     };
 
     document.addEventListener("keydown", handleKeyDown);
-
     return () => document.removeEventListener("keydown", handleKeyDown);
   }, [inquiry]);
 
@@ -361,35 +356,36 @@ export default function Details() {
   return (
     <section
       id="travel-services"
-      className="relative w-full overflow-hidden bg-[#f8faf7] px-4 py-14 font-sans sm:px-8 sm:py-20 lg:px-12"
+      className="relative w-full overflow-hidden bg-[#f7faf8] px-4 py-16 sm:px-6 sm:py-20 lg:px-10"
     >
-      <div className="pointer-events-none absolute -right-40 top-0 h-96 w-96 rounded-full bg-[#d8eee4]/50 blur-3xl" />
-      <div className="pointer-events-none absolute -bottom-40 -left-32 h-96 w-96 rounded-full bg-[#f9e4cf]/40 blur-3xl" />
+      {/* Soft background blobs */}
+      <div className="pointer-events-none absolute -right-32 top-20 h-[420px] w-[420px] rounded-full bg-[#d4ebe3]/40 blur-3xl" />
+      <div className="pointer-events-none absolute -bottom-40 -left-24 h-[380px] w-[380px] rounded-full bg-[#f8e6d4]/35 blur-3xl" />
 
-      <div className="relative mx-auto max-w-[1320px]">
-        {/* Section heading */}
-        <div className="mx-auto mb-12 max-w-3xl text-center sm:mb-16">
-          <span className="inline-flex items-center gap-2 rounded-full border border-[#d8e8dd] bg-white px-4 py-2 text-xs font-bold uppercase tracking-[0.16em] text-[#087e70]">
-            <Sparkles size={15} className="text-[#e88b42]" />
+      <div className="relative mx-auto max-w-6xl">
+        {/* Header */}
+        <div className="mx-auto mb-14 max-w-2xl text-center">
+          <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-[#d6e8df] bg-white/80 px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#0a7a6c] shadow-sm backdrop-blur-sm">
+            <Sparkles size={13} className="text-[#e88b42]" />
             Travel Experiences by Dream Sky Airways
-          </span>
+          </div>
 
-          <h2 className="mt-6 text-3xl font-black tracking-tight text-[#173b35] sm:text-5xl lg:text-6xl">
+          <h2 className="text-[2rem] font-bold leading-[1.15] tracking-tight text-[#163832] sm:text-4xl lg:text-[2.75rem]">
             Find the Right Trip
-            <span className="mt-2 block text-[#087e70]">
+            <span className="mt-1.5 block text-[#0a7a6c]">
               for Your Next Adventure
             </span>
           </h2>
 
-          <p className="mx-auto mt-5 max-w-2xl text-sm leading-7 text-[#61736b] sm:text-base sm:leading-8">
+          <p className="mx-auto mt-5 max-w-xl text-[15px] leading-7 text-[#5c6f67]">
             From holiday packages and cultural tours to comfortable transfers
-            and mountain adventures, explore travel services designed around
-            your destination, preferences and plans.
+            and mountain adventures — travel services designed around your
+            destination and preferences.
           </p>
         </div>
 
-        {/* Service cards */}
-        <div className="space-y-5 sm:space-y-7">
+        {/* Service Accordion */}
+        <div className="space-y-4">
           {SERVICES.map((service) => {
             const Icon = service.icon;
             const isExpanded = expandedId === service.id;
@@ -397,92 +393,99 @@ export default function Details() {
             return (
               <article
                 key={service.id}
-                className={`overflow-hidden rounded-[28px] border bg-white transition-all duration-300 ${
+                className={`overflow-hidden rounded-2xl border bg-white transition-all duration-300 ${
                   isExpanded
-                    ? "border-[#087e70]/40 shadow-xl shadow-[#173b35]/[0.07]"
-                    : "border-[#e3ece5] shadow-sm hover:border-[#087e70]/30 hover:shadow-lg"
+                    ? "border-[#0a7a6c]/30 shadow-lg shadow-[#163832]/[0.06]"
+                    : "border-[#e4ebe6] shadow-sm hover:border-[#0a7a6c]/25 hover:shadow-md"
                 }`}
               >
+                {/* Header button */}
                 <button
                   type="button"
                   aria-expanded={isExpanded}
                   aria-controls={`details-${service.id}`}
-                  onClick={() =>
-                    setExpandedId(isExpanded ? null : service.id)
-                  }
-                  className="block w-full p-5 text-left sm:p-8 lg:p-10"
+                  onClick={() => setExpandedId(isExpanded ? null : service.id)}
+                  className="group flex w-full items-start gap-4 p-5 text-left sm:items-center sm:gap-6 sm:p-6 lg:p-7"
                 >
-                  <div className="flex items-center justify-between gap-3">
-                    <div className="flex flex-wrap items-center gap-3">
-                      <span
-                        className={`font-mono text-2xl font-bold sm:text-3xl ${
-                          isExpanded ? "text-[#087e70]" : "text-[#9aaba0]"
-                        }`}
-                      >
-                        {service.code}
-                      </span>
+                  {/* Code + Icon */}
+                  <div className="flex shrink-0 flex-col items-center gap-3 sm:flex-row sm:gap-4">
+                    <span
+                      className={`font-mono text-xl font-bold tabular-nums sm:text-2xl ${
+                        isExpanded ? "text-[#0a7a6c]" : "text-[#a3b5ab]"
+                      }`}
+                    >
+                      {service.code}
+                    </span>
+                    <div
+                      className={`flex h-11 w-11 items-center justify-center rounded-xl transition ${
+                        isExpanded
+                          ? "bg-[#0a7a6c] text-white"
+                          : "bg-[#eef6f2] text-[#0a7a6c] group-hover:bg-[#e2f0ea]"
+                      }`}
+                    >
+                      <Icon size={20} />
+                    </div>
+                  </div>
 
-                      <span className="rounded-full bg-[#edf6f0] px-3 py-1.5 text-[10px] font-bold uppercase tracking-wider text-[#315d4e] sm:text-xs">
+                  {/* Title + desc */}
+                  <div className="min-w-0 flex-1">
+                    <div className="mb-1.5 flex flex-wrap items-center gap-2">
+                      <span className="rounded-full bg-[#eef6f2] px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-[#2d5c4e]">
                         {service.badge}
                       </span>
                     </div>
+                    <h3 className="text-lg font-bold tracking-tight text-[#163832] sm:text-xl">
+                      {service.title}
+                    </h3>
+                    <p className="mt-1.5 line-clamp-2 text-sm leading-6 text-[#5c6f67]">
+                      {service.shortDesc}
+                    </p>
+                  </div>
 
-                    <span
-                      className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full border transition ${
+                  {/* Price + chevron */}
+                  <div className="hidden shrink-0 flex-col items-end gap-3 sm:flex">
+                    <div className="text-right">
+                      <p className="text-[11px] font-medium text-[#7a8f85]">
+                        Pricing
+                      </p>
+                      <p className="text-sm font-bold text-[#0a7a6c]">
+                        {service.startingPrice}
+                      </p>
+                    </div>
+                    <div
+                      className={`flex h-9 w-9 items-center justify-center rounded-full border transition ${
                         isExpanded
-                          ? "border-[#087e70] bg-[#087e70] text-white"
-                          : "border-[#dbe8df] bg-[#f8faf7] text-[#315d4e]"
+                          ? "border-[#0a7a6c] bg-[#0a7a6c] text-white"
+                          : "border-[#d8e5de] bg-[#f7faf8] text-[#2d5c4e]"
                       }`}
                     >
                       <ChevronDown
-                        size={20}
+                        size={18}
                         className={`transition-transform duration-300 ${
                           isExpanded ? "rotate-180" : ""
                         }`}
                       />
-                    </span>
-                  </div>
-
-                  <div className="mt-7 flex flex-col gap-5 sm:mt-9 sm:flex-row sm:items-end sm:justify-between">
-                    <div className="max-w-3xl">
-                      <div className="mb-3 flex items-center gap-2 text-[#087e70]">
-                        <Icon size={21} />
-                        <span className="text-xs font-bold uppercase tracking-[0.15em]">
-                          Travel Service
-                        </span>
-                      </div>
-
-                      <h3 className="text-2xl font-black leading-tight tracking-tight text-[#173b35] sm:text-4xl lg:text-5xl">
-                        {service.title}
-                      </h3>
-
-                      <p className="mt-3 max-w-2xl text-sm leading-7 text-[#61736b] sm:text-base">
-                        {service.shortDesc}
-                      </p>
-                    </div>
-
-                    <div className="flex shrink-0 items-center justify-between gap-4 border-t border-[#e8eee9] pt-4 sm:min-w-40 sm:flex-col sm:items-end sm:border-0 sm:pt-0">
-                      <span className="text-xs font-semibold text-[#71857b]">
-                        Pricing
-                      </span>
-                      <span className="text-sm font-extrabold text-[#087e70] sm:text-right">
-                        {service.startingPrice}
-                      </span>
                     </div>
                   </div>
 
-                  <div className="mt-7 flex items-center justify-between border-t border-[#e8eee9] pt-4 text-xs font-bold sm:text-sm">
-                    <span className="text-[#71857b]">
-                      {service.popularOfferings.length} trip ideas
-                    </span>
-
-                    <span className="inline-flex items-center gap-2 text-[#087e70]">
-                      {isExpanded ? "Hide details" : "Explore this service"}
-                      <ArrowRight size={16} />
-                    </span>
+                  {/* Mobile chevron */}
+                  <div
+                    className={`mt-1 flex h-8 w-8 shrink-0 items-center justify-center rounded-full border sm:hidden ${
+                      isExpanded
+                        ? "border-[#0a7a6c] bg-[#0a7a6c] text-white"
+                        : "border-[#d8e5de] bg-[#f7faf8] text-[#2d5c4e]"
+                    }`}
+                  >
+                    <ChevronDown
+                      size={16}
+                      className={`transition-transform duration-300 ${
+                        isExpanded ? "rotate-180" : ""
+                      }`}
+                    />
                   </div>
                 </button>
 
+                {/* Expanded content */}
                 <AnimatePresence initial={false}>
                   {isExpanded && (
                     <motion.div
@@ -490,32 +493,26 @@ export default function Details() {
                       initial={{ height: 0, opacity: 0 }}
                       animate={{ height: "auto", opacity: 1 }}
                       exit={{ height: 0, opacity: 0 }}
-                      transition={{ duration: 0.3, ease: "easeInOut" }}
+                      transition={{ duration: 0.28, ease: "easeInOut" }}
                       className="overflow-hidden"
                     >
-                      <div className="border-t border-[#e3ece5] bg-[#fbfdfb] p-5 sm:p-8 lg:p-10">
-                        {/* Service inclusions */}
+                      <div className="border-t border-[#e4ebe6] bg-[#fbfdfb] px-5 pb-6 pt-6 sm:px-6 lg:px-7">
+                        {/* What we provide */}
                         <div>
-                          <div className="mb-5">
-                            <span className="text-xs font-bold uppercase tracking-[0.18em] text-[#087e70]">
-                              How We Can Help
-                            </span>
-                            <h4 className="mt-2 text-xl font-extrabold text-[#173b35] sm:text-2xl">
-                              Explore service options
-                            </h4>
-                          </div>
-
-                          <div className="grid gap-3 sm:grid-cols-2">
+                          <p className="mb-3 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#0a7a6c]">
+                            How We Can Help
+                          </p>
+                          <div className="grid gap-2.5 sm:grid-cols-2">
                             {service.providesList.map((item) => (
                               <div
                                 key={item}
-                                className="flex items-start gap-3 rounded-2xl border border-[#e3ece5] bg-white p-4"
+                                className="flex items-start gap-2.5 rounded-xl border border-[#e4ebe6] bg-white px-3.5 py-3"
                               >
                                 <CheckCircle2
-                                  size={19}
-                                  className="mt-0.5 shrink-0 text-[#087e70]"
+                                  size={16}
+                                  className="mt-0.5 shrink-0 text-[#0a7a6c]"
                                 />
-                                <span className="text-sm leading-6 text-[#40584e]">
+                                <span className="text-[13px] leading-5 text-[#3d5249]">
                                   {item}
                                 </span>
                               </div>
@@ -524,22 +521,21 @@ export default function Details() {
                         </div>
 
                         {/* Highlights */}
-                        <div className="mt-9 border-t border-[#e3ece5] pt-8">
-                          <span className="text-xs font-bold uppercase tracking-[0.18em] text-[#087e70]">
+                        <div className="mt-7">
+                          <p className="mb-3 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#0a7a6c]">
                             Travel Planning Highlights
-                          </span>
-
-                          <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+                          </p>
+                          <div className="grid grid-cols-2 gap-2.5 lg:grid-cols-4">
                             {service.featuresList.map((feature) => (
                               <div
                                 key={feature}
-                                className="flex items-start gap-2.5 rounded-xl bg-[#edf6f0] p-4"
+                                className="flex items-start gap-2 rounded-xl bg-[#eef6f2] px-3.5 py-3"
                               >
                                 <Sparkles
-                                  size={16}
+                                  size={14}
                                   className="mt-0.5 shrink-0 text-[#e88b42]"
                                 />
-                                <span className="text-sm font-semibold leading-6 text-[#315d4e]">
+                                <span className="text-[13px] font-medium leading-5 text-[#2d5c4e]">
                                   {feature}
                                 </span>
                               </div>
@@ -547,62 +543,58 @@ export default function Details() {
                           </div>
                         </div>
 
-                        {/* Popular trip ideas */}
-                        <div className="mt-9 border-t border-[#e3ece5] pt-8">
-                          <div className="mb-5">
-                            <span className="text-xs font-bold uppercase tracking-[0.18em] text-[#087e70]">
-                              Get Inspired
-                            </span>
-                            <h4 className="mt-2 text-xl font-extrabold text-[#173b35] sm:text-2xl">
-                              Popular trip ideas
-                            </h4>
+                        {/* Popular offerings */}
+                        <div className="mt-8">
+                          <div className="mb-4 flex items-end justify-between">
+                            <div>
+                              <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#0a7a6c]">
+                                Get Inspired
+                              </p>
+                              <h4 className="mt-1 text-lg font-bold text-[#163832]">
+                                Popular trip ideas
+                              </h4>
+                            </div>
                           </div>
 
-                          <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+                          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
                             {service.popularOfferings.map((offering) => (
                               <div
                                 key={offering.name}
-                                className="flex flex-col rounded-2xl border border-[#e3ece5] bg-white p-5 transition hover:-translate-y-1 hover:shadow-lg"
+                                className="flex flex-col rounded-xl border border-[#e4ebe6] bg-white p-4 transition hover:-translate-y-0.5 hover:shadow-md"
                               >
-                                <div className="flex items-start justify-between gap-3">
-                                  <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#71857b]">
-                                    <CalendarDays size={14} />
+                                <div className="flex items-center justify-between">
+                                  <span className="inline-flex items-center gap-1.5 text-[11px] font-medium text-[#7a8f85]">
+                                    <CalendarDays size={12} />
                                     {offering.duration}
                                   </span>
-                                  <MapPin
-                                    size={17}
-                                    className="shrink-0 text-[#e88b42]"
-                                  />
+                                  <MapPin size={14} className="text-[#e88b42]" />
                                 </div>
 
-                                <h5 className="mt-4 text-lg font-extrabold leading-6 text-[#173b35]">
+                                <h5 className="mt-3 text-[15px] font-bold leading-snug text-[#163832]">
                                   {offering.name}
                                 </h5>
 
-                                <p className="mt-3 flex-1 text-sm leading-6 text-[#61736b]">
+                                <p className="mt-2 flex-1 text-[13px] leading-5 text-[#5c6f67]">
                                   {offering.description}
                                 </p>
 
-                                <div className="mt-5 border-t border-[#e8eee9] pt-4">
-                                  <p className="text-xs font-semibold text-[#71857b]">
+                                <div className="mt-4 border-t border-[#eef2f0] pt-3">
+                                  <p className="text-[11px] font-medium text-[#7a8f85]">
                                     Pricing
                                   </p>
-                                  <p className="mt-1 text-sm font-extrabold text-[#087e70]">
+                                  <p className="mt-0.5 text-sm font-bold text-[#0a7a6c]">
                                     {offering.price}
                                   </p>
 
                                   <button
                                     type="button"
                                     onClick={() =>
-                                      openInquiry(
-                                        offering.name,
-                                        service.title
-                                      )
+                                      openInquiry(offering.name, service.title)
                                     }
-                                    className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#087e70] px-4 py-3 text-sm font-bold text-white transition hover:bg-[#06685d]"
+                                    className="mt-3 inline-flex w-full items-center justify-center gap-1.5 rounded-lg bg-[#0a7a6c] px-3 py-2.5 text-[13px] font-semibold text-white transition hover:bg-[#08685c]"
                                   >
                                     Enquire About This Trip
-                                    <ArrowRight size={16} />
+                                    <ArrowRight size={14} />
                                   </button>
                                 </div>
                               </div>
@@ -610,27 +602,26 @@ export default function Details() {
                           </div>
                         </div>
 
-                        {/* Service CTA */}
-                        <div className="mt-8 flex flex-col gap-4 rounded-2xl bg-[#173b35] p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6">
+                        {/* CTA bar */}
+                        <div className="mt-7 flex flex-col gap-4 rounded-xl bg-[#163832] px-5 py-5 sm:flex-row sm:items-center sm:justify-between">
                           <div>
-                            <h4 className="text-lg font-extrabold text-white">
+                            <h4 className="text-[15px] font-bold text-white">
                               Need a customised travel plan?
                             </h4>
-                            <p className="mt-1 text-sm leading-6 text-white/70">
+                            <p className="mt-1 text-[13px] text-white/65">
                               Share your preferences and enquire about{" "}
                               {service.title.toLowerCase()}.
                             </p>
                           </div>
-
                           <button
                             type="button"
                             onClick={() =>
                               openInquiry(service.title, service.title)
                             }
-                            className="inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-[#e88b42] px-6 py-3 text-sm font-bold text-white transition hover:bg-[#d9782f]"
+                            className="inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-[#e88b42] px-5 py-2.5 text-[13px] font-semibold text-white transition hover:bg-[#d9782f]"
                           >
                             Request an Enquiry
-                            <Send size={16} />
+                            <Send size={14} />
                           </button>
                         </div>
                       </div>
@@ -642,42 +633,41 @@ export default function Details() {
           })}
         </div>
 
-        {/* Additional travel services */}
+        {/* Additional services */}
         <div className="mt-16">
-          <div className="mb-7 text-center">
-            <span className="text-xs font-bold uppercase tracking-[0.18em] text-[#087e70]">
+          <div className="mb-8 text-center">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#0a7a6c]">
               More Ways to Travel
-            </span>
-            <h3 className="mt-3 text-2xl font-black text-[#173b35] sm:text-3xl">
+            </p>
+            <h3 className="mt-2 text-2xl font-bold text-[#163832]">
               Travel Planning for Every Occasion
             </h3>
           </div>
 
-          <div className="grid gap-4 md:grid-cols-3">
+          <div className="grid gap-4 sm:grid-cols-3">
             {additionalServices.map((item) => {
               const Icon = item.icon;
-
               return (
                 <div
                   key={item.title}
-                  className="rounded-2xl border border-[#e3ece5] bg-white p-6 transition hover:-translate-y-1 hover:shadow-lg"
+                  className="group rounded-2xl border border-[#e4ebe6] bg-white p-5 transition hover:-translate-y-0.5 hover:border-[#0a7a6c]/20 hover:shadow-md"
                 >
-                  <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#edf6f0] text-[#087e70]">
-                    <Icon size={23} />
-                  </span>
-                  <h4 className="mt-5 text-lg font-extrabold text-[#173b35]">
+                  <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#eef6f2] text-[#0a7a6c] transition group-hover:bg-[#0a7a6c] group-hover:text-white">
+                    <Icon size={20} />
+                  </div>
+                  <h4 className="mt-4 text-[15px] font-bold text-[#163832]">
                     {item.title}
                   </h4>
-                  <p className="mt-2 text-sm leading-7 text-[#61736b]">
+                  <p className="mt-1.5 text-[13px] leading-5 text-[#5c6f67]">
                     {item.description}
                   </p>
                   <button
                     type="button"
                     onClick={() => openInquiry(item.title, item.title)}
-                    className="mt-4 inline-flex items-center gap-2 text-sm font-bold text-[#087e70] hover:text-[#e88b42]"
+                    className="mt-4 inline-flex items-center gap-1.5 text-[13px] font-semibold text-[#0a7a6c] transition hover:text-[#e88b42]"
                   >
                     Make an enquiry
-                    <ArrowRight size={16} />
+                    <ArrowRight size={14} />
                   </button>
                 </div>
               );
@@ -686,7 +676,7 @@ export default function Details() {
         </div>
       </div>
 
-      {/* Travel enquiry modal */}
+      {/* Enquiry Modal */}
       <AnimatePresence>
         {inquiry && (
           <motion.div
@@ -694,184 +684,181 @@ export default function Details() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onMouseDown={(event) => {
-              if (event.target === event.currentTarget) {
-                setInquiry(null);
-              }
+              if (event.target === event.currentTarget) setInquiry(null);
             }}
-            className="fixed inset-0 z-[1000] flex items-center justify-center overflow-y-auto bg-[#102f2a]/65 p-4 backdrop-blur-sm"
+            className="fixed inset-0 z-[1000] flex items-center justify-center overflow-y-auto bg-[#0f2a25]/60 p-4 backdrop-blur-sm"
           >
             <motion.div
               role="dialog"
               aria-modal="true"
               aria-labelledby="travel-inquiry-title"
-              initial={{ opacity: 0, y: 20, scale: 0.98 }}
+              initial={{ opacity: 0, y: 16, scale: 0.98 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, y: 20, scale: 0.98 }}
-              className="my-auto max-h-[92vh] w-full max-w-xl overflow-y-auto rounded-3xl border border-[#e3ece5] bg-white p-5 shadow-2xl sm:p-8"
+              exit={{ opacity: 0, y: 16, scale: 0.98 }}
+              className="my-auto w-full max-w-lg overflow-hidden rounded-2xl border border-[#e4ebe6] bg-white shadow-2xl"
             >
-              <div className="flex items-start justify-between gap-4 border-b border-[#e8eee9] pb-5">
+              {/* Modal header */}
+              <div className="flex items-start justify-between border-b border-[#eef2f0] px-6 py-5">
                 <div>
-                  <span className="text-xs font-bold uppercase tracking-[0.18em] text-[#087e70]">
+                  <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#0a7a6c]">
                     Dream Sky Airways
-                  </span>
+                  </p>
                   <h3
                     id="travel-inquiry-title"
-                    className="mt-2 text-2xl font-black text-[#173b35]"
+                    className="mt-1 text-xl font-bold text-[#163832]"
                   >
                     Travel Enquiry
                   </h3>
-                  <p className="mt-2 text-sm leading-6 text-[#61736b]">
+                  <p className="mt-1 text-sm text-[#5c6f67]">
                     Tell us a little about your travel plans.
                   </p>
                 </div>
-
                 <button
                   type="button"
                   onClick={() => setInquiry(null)}
                   aria-label="Close enquiry form"
-                  className="rounded-full bg-[#f0f6f1] p-2 text-[#315d4e] transition hover:bg-[#e3ece5]"
+                  className="rounded-full bg-[#f0f5f2] p-2 text-[#2d5c4e] transition hover:bg-[#e4ebe6]"
                 >
-                  <X size={19} />
+                  <X size={18} />
                 </button>
               </div>
 
-              <div className="mt-5 rounded-xl bg-[#edf6f0] p-4">
-                <p className="text-xs font-semibold text-[#71857b]">
-                  Selected service
-                </p>
-                <p className="mt-1 font-bold text-[#173b35]">
-                  {inquiry.service}
-                </p>
-                <p className="mt-1 text-sm text-[#087e70]">
-                  {inquiry.title}
-                </p>
-              </div>
-
-              <form onSubmit={handleInquirySubmit} className="mt-6 space-y-4">
-                <div>
-                  <label
-                    htmlFor="travel-name"
-                    className="mb-1.5 block text-sm font-semibold text-[#25443d]"
-                  >
-                    Full name *
-                  </label>
-                  <input
-                    id="travel-name"
-                    name="name"
-                    required
-                    autoComplete="name"
-                    placeholder="Enter your full name"
-                    className="w-full rounded-xl border border-[#dbe8df] bg-[#fbfdfb] px-4 py-3 text-sm text-[#173b35] outline-none transition focus:border-[#087e70] focus:ring-2 focus:ring-[#087e70]/10"
-                  />
+              <div className="px-6 pb-6 pt-5">
+                {/* Selected service chip */}
+                <div className="mb-5 rounded-xl bg-[#eef6f2] px-4 py-3">
+                  <p className="text-[11px] font-medium text-[#7a8f85]">
+                    Selected service
+                  </p>
+                  <p className="mt-0.5 font-semibold text-[#163832]">
+                    {inquiry.service}
+                  </p>
+                  <p className="text-sm text-[#0a7a6c]">{inquiry.title}</p>
                 </div>
 
-                <div className="grid gap-4 sm:grid-cols-2">
+                <form onSubmit={handleInquirySubmit} className="space-y-4">
                   <div>
                     <label
-                      htmlFor="travel-phone"
-                      className="mb-1.5 block text-sm font-semibold text-[#25443d]"
+                      htmlFor="travel-name"
+                      className="mb-1.5 block text-[13px] font-semibold text-[#25443d]"
                     >
-                      Phone number *
+                      Full name *
                     </label>
                     <input
-                      id="travel-phone"
-                      name="phone"
-                      type="tel"
+                      id="travel-name"
+                      name="name"
                       required
-                      autoComplete="tel"
-                      placeholder="Enter phone number"
-                      className="w-full rounded-xl border border-[#dbe8df] bg-[#fbfdfb] px-4 py-3 text-sm text-[#173b35] outline-none transition focus:border-[#087e70] focus:ring-2 focus:ring-[#087e70]/10"
+                      autoComplete="name"
+                      placeholder="Enter your full name"
+                      className="w-full rounded-xl border border-[#d8e5de] bg-[#fbfdfb] px-3.5 py-2.5 text-sm text-[#163832] outline-none transition focus:border-[#0a7a6c] focus:ring-2 focus:ring-[#0a7a6c]/15"
                     />
+                  </div>
+
+                  <div className="grid gap-4 sm:grid-cols-2">
+                    <div>
+                      <label
+                        htmlFor="travel-phone"
+                        className="mb-1.5 block text-[13px] font-semibold text-[#25443d]"
+                      >
+                        Phone number *
+                      </label>
+                      <input
+                        id="travel-phone"
+                        name="phone"
+                        type="tel"
+                        required
+                        autoComplete="tel"
+                        placeholder="Enter phone number"
+                        className="w-full rounded-xl border border-[#d8e5de] bg-[#fbfdfb] px-3.5 py-2.5 text-sm text-[#163832] outline-none transition focus:border-[#0a7a6c] focus:ring-2 focus:ring-[#0a7a6c]/15"
+                      />
+                    </div>
+                    <div>
+                      <label
+                        htmlFor="travel-email"
+                        className="mb-1.5 block text-[13px] font-semibold text-[#25443d]"
+                      >
+                        Email address
+                      </label>
+                      <input
+                        id="travel-email"
+                        name="email"
+                        type="email"
+                        autoComplete="email"
+                        placeholder="you@example.com"
+                        className="w-full rounded-xl border border-[#d8e5de] bg-[#fbfdfb] px-3.5 py-2.5 text-sm text-[#163832] outline-none transition focus:border-[#0a7a6c] focus:ring-2 focus:ring-[#0a7a6c]/15"
+                      />
+                    </div>
+                  </div>
+
+                  <div className="grid gap-4 sm:grid-cols-2">
+                    <div>
+                      <label
+                        htmlFor="travel-date"
+                        className="mb-1.5 block text-[13px] font-semibold text-[#25443d]"
+                      >
+                        Preferred travel date
+                      </label>
+                      <input
+                        id="travel-date"
+                        name="date"
+                        type="date"
+                        min={new Date().toISOString().split("T")[0]}
+                        className="w-full rounded-xl border border-[#d8e5de] bg-[#fbfdfb] px-3.5 py-2.5 text-sm text-[#163832] outline-none transition focus:border-[#0a7a6c] focus:ring-2 focus:ring-[#0a7a6c]/15"
+                      />
+                    </div>
+                    <div>
+                      <label
+                        htmlFor="travel-travellers"
+                        className="mb-1.5 block text-[13px] font-semibold text-[#25443d]"
+                      >
+                        Number of travellers
+                      </label>
+                      <select
+                        id="travel-travellers"
+                        name="travellers"
+                        defaultValue="2"
+                        className="w-full rounded-xl border border-[#d8e5de] bg-[#fbfdfb] px-3.5 py-2.5 text-sm text-[#163832] outline-none transition focus:border-[#0a7a6c] focus:ring-2 focus:ring-[#0a7a6c]/15"
+                      >
+                        <option value="1">1 traveller</option>
+                        <option value="2">2 travellers</option>
+                        <option value="3-5">3–5 travellers</option>
+                        <option value="6-10">6–10 travellers</option>
+                        <option value="10+">More than 10</option>
+                      </select>
+                    </div>
                   </div>
 
                   <div>
                     <label
-                      htmlFor="travel-email"
-                      className="mb-1.5 block text-sm font-semibold text-[#25443d]"
+                      htmlFor="travel-message"
+                      className="mb-1.5 block text-[13px] font-semibold text-[#25443d]"
                     >
-                      Email address
+                      Destination or other requirements
                     </label>
-                    <input
-                      id="travel-email"
-                      name="email"
-                      type="email"
-                      autoComplete="email"
-                      placeholder="you@example.com"
-                      className="w-full rounded-xl border border-[#dbe8df] bg-[#fbfdfb] px-4 py-3 text-sm text-[#173b35] outline-none transition focus:border-[#087e70] focus:ring-2 focus:ring-[#087e70]/10"
-                    />
-                  </div>
-                </div>
-
-                <div className="grid gap-4 sm:grid-cols-2">
-                  <div>
-                    <label
-                      htmlFor="travel-date"
-                      className="mb-1.5 block text-sm font-semibold text-[#25443d]"
-                    >
-                      Preferred travel date
-                    </label>
-                    <input
-                      id="travel-date"
-                      name="date"
-                      type="date"
-                      min={new Date().toISOString().split("T")[0]}
-                      className="w-full rounded-xl border border-[#dbe8df] bg-[#fbfdfb] px-4 py-3 text-sm text-[#173b35] outline-none transition focus:border-[#087e70] focus:ring-2 focus:ring-[#087e70]/10"
+                    <textarea
+                      id="travel-message"
+                      name="message"
+                      rows={3}
+                      placeholder="Tell us your destination, budget or preferences..."
+                      className="w-full resize-y rounded-xl border border-[#d8e5de] bg-[#fbfdfb] px-3.5 py-2.5 text-sm text-[#163832] outline-none transition focus:border-[#0a7a6c] focus:ring-2 focus:ring-[#0a7a6c]/15"
                     />
                   </div>
 
-                  <div>
-                    <label
-                      htmlFor="travel-travellers"
-                      className="mb-1.5 block text-sm font-semibold text-[#25443d]"
-                    >
-                      Number of travellers
-                    </label>
-                    <select
-                      id="travel-travellers"
-                      name="travellers"
-                      defaultValue="2"
-                      className="w-full rounded-xl border border-[#dbe8df] bg-[#fbfdfb] px-4 py-3 text-sm text-[#173b35] outline-none transition focus:border-[#087e70] focus:ring-2 focus:ring-[#087e70]/10"
-                    >
-                      <option value="1">1 traveller</option>
-                      <option value="2">2 travellers</option>
-                      <option value="3-5">3–5 travellers</option>
-                      <option value="6-10">6–10 travellers</option>
-                      <option value="10+">More than 10</option>
-                    </select>
-                  </div>
-                </div>
-
-                <div>
-                  <label
-                    htmlFor="travel-message"
-                    className="mb-1.5 block text-sm font-semibold text-[#25443d]"
+                  <button
+                    type="submit"
+                    disabled={submitting}
+                    className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#0a7a6c] px-5 py-3.5 text-sm font-semibold text-white transition hover:bg-[#08685c] disabled:opacity-60"
                   >
-                    Destination or other requirements
-                  </label>
-                  <textarea
-                    id="travel-message"
-                    name="message"
-                    rows={3}
-                    placeholder="Tell us your destination, budget or preferences..."
-                    className="w-full resize-y rounded-xl border border-[#dbe8df] bg-[#fbfdfb] px-4 py-3 text-sm text-[#173b35] outline-none transition focus:border-[#087e70] focus:ring-2 focus:ring-[#087e70]/10"
-                  />
-                </div>
+                    Prepare Email Enquiry
+                    <Send size={15} />
+                  </button>
 
-                <button
-                  type="submit"
-                  disabled={submitting}
-                  className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#087e70] px-5 py-4 text-sm font-bold text-white transition hover:bg-[#06685d] disabled:opacity-60"
-                >
-                  Prepare Email Enquiry
-                  <Send size={16} />
-                </button>
-
-                <p className="text-xs leading-5 text-[#71857b]">
-                  This opens your default email application with the enquiry
-                  details prepared. You must send the email to complete the
-                  request.
-                </p>
-              </form>
+                  <p className="text-center text-[11px] leading-4 text-[#7a8f85]">
+                    This opens your default email application with the enquiry
+                    details prepared. You must send the email to complete the
+                    request.
+                  </p>
+                </form>
+              </div>
             </motion.div>
           </motion.div>
         )}

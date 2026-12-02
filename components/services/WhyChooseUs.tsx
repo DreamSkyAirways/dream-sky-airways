@@ -1,146 +1,203 @@
 "use client";
 
-import React from "react";
+import React, { useEffect, useRef, useState } from "react";
 import {
-  Headphones,
-  ShieldCheck,
-  Tag,
-  Compass,
-  Award,
-  ArrowUpRight,
+  Users,
+  MapPin,
+  Ticket,
+  Star,
+  TrendingUp,
   Sparkles,
 } from "lucide-react";
 
-const POINTS = [
+interface StatItem {
+  id: string;
+  targetNumber: number;
+  suffix: string;
+  decimals: number;
+  label: string;
+  description: string;
+  icon: React.ElementType;
+}
+
+const STATS_DATA: StatItem[] = [
   {
-    code: "01",
-    title: "Personalised Travel Planning",
-    desc: "Get help planning a trip around your destination, budget, travel dates and preferences.",
-    icon: Headphones,
+    id: "travelers",
+    targetNumber: 50,
+    suffix: "K+",
+    decimals: 0,
+    label: "Happy Travellers",
+    description: "Holiday packages & tours booked with Dream Sky Airways",
+    icon: Users,
   },
   {
-    code: "02",
-    title: "Transparent Pricing",
-    desc: "Review available options and pricing details before confirming your travel arrangements.",
-    icon: Tag,
+    id: "destinations",
+    targetNumber: 120,
+    suffix: "+",
+    decimals: 0,
+    label: "Destinations in India",
+    description: "Manali, Kashmir, Goa, Kerala, Rajasthan & more",
+    icon: MapPin,
   },
   {
-    code: "03",
-    title: "Trips Made for You",
-    desc: "Explore holiday itineraries designed around your interests, schedule and travel style.",
-    icon: Compass,
+    id: "bookings",
+    targetNumber: 25,
+    suffix: "K+",
+    decimals: 0,
+    label: "Tour Bookings",
+    description: "Honeymoon, family & group tour packages booked",
+    icon: Ticket,
   },
   {
-    code: "04",
-    title: "Travel Guidance & Support",
-    desc: "Get guidance with travel documentation, visa requirements and booking-related queries.",
-    icon: ShieldCheck,
-  },
-  {
-    code: "05",
-    title: "Convenient Travel Options",
-    desc: "Explore suitable flights, hotels, cab transfers and holiday experiences for your trip.",
-    icon: Award,
+    id: "rating",
+    targetNumber: 4.8,
+    suffix: "/5",
+    decimals: 1,
+    label: "Customer Rating",
+    description: "Rated by travellers for best price & support",
+    icon: Star,
   },
 ];
 
-export default function WhyChooseUs() {
-  return (
-    <section className="relative w-full overflow-hidden border-t border-[#e4ece7] bg-[#f8faf7] px-4 py-16 font-sans text-[#173b35] sm:px-8 sm:py-20 lg:px-16">
-      {/* Background decoration */}
-      <div className="pointer-events-none absolute -left-24 top-10 h-64 w-64 rounded-full bg-[#087e70]/[0.05] blur-3xl" />
-      <div className="pointer-events-none absolute -right-24 bottom-0 h-64 w-64 rounded-full bg-[#e88b42]/[0.07] blur-3xl" />
+function useCountUp(target: number, active: boolean, duration = 1600) {
+  const [count, setCount] = useState(0);
 
-      <div className="relative mx-auto max-w-7xl space-y-10 sm:space-y-12">
-        {/* Section heading */}
-        <div className="mx-auto max-w-3xl space-y-4 text-center">
-          <div className="inline-flex items-center gap-2 rounded-full border border-[#087e70]/15 bg-white px-4 py-2 text-xs font-bold uppercase tracking-[0.16em] text-[#087e70] shadow-sm sm:text-sm">
-            <Sparkles size={16} />
-            The Dream Sky Difference
+  useEffect(() => {
+    if (!active) return;
+
+    let frameId = 0;
+    const startTime = performance.now();
+
+    const animate = (now: number) => {
+      const progress = Math.min((now - startTime) / duration, 1);
+      const easedProgress = 1 - Math.pow(1 - progress, 4);
+      setCount(Number((target * easedProgress).toFixed(2)));
+      if (progress < 1) frameId = requestAnimationFrame(animate);
+    };
+
+    frameId = requestAnimationFrame(animate);
+    return () => cancelAnimationFrame(frameId);
+  }, [target, active, duration]);
+
+  return count;
+}
+
+function StatCard({ item }: { item: StatItem }) {
+  const cardRef = useRef<HTMLDivElement>(null);
+  const [isVisible, setIsVisible] = useState(false);
+
+  useEffect(() => {
+    const element = cardRef.current;
+    if (!element) return;
+
+    if (!("IntersectionObserver" in window)) {
+      setIsVisible(true);
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setIsVisible(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.2 }
+    );
+
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, []);
+
+  const count = useCountUp(item.targetNumber, isVisible);
+  const Icon = item.icon;
+
+  const formattedValue =
+    item.decimals > 0
+      ? count.toFixed(item.decimals)
+      : Math.floor(count).toString();
+
+  return (
+    <div
+      ref={cardRef}
+      className="group relative flex flex-col overflow-hidden rounded-2xl border border-[#e5ece8] bg-white p-6 transition-all duration-300 hover:border-[#0a7a6c]/35 hover:shadow-[0_16px_40px_rgba(22,56,50,0.09)] sm:p-7"
+    >
+      {/* Top accent bar */}
+      <div className="absolute left-0 top-0 h-1 w-full bg-gradient-to-r from-[#0a7a6c] to-[#e88b42] opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
+
+      {/* Icon + Number row */}
+      <div className="mb-5 flex items-start justify-between">
+        <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#eef6f2] text-[#0a7a6c] transition-all duration-300 group-hover:bg-[#0a7a6c] group-hover:text-white">
+          <Icon size={20} strokeWidth={1.9} />
+        </div>
+
+        <div className="text-right">
+          <div className="flex items-baseline justify-end gap-0.5">
+            <span className="text-3xl font-bold tracking-tight text-[#163832] sm:text-[2.1rem]">ĀĀĀĀĀĀĀĀ
+              {formattedValue}
+            </span>
+            <span className="text-base font-semibold text-[#e88b42] sm:text-lg">
+              {item.suffix}
+            </span>
+          </div>
+        </div>
+      </div>
+
+      {/* Content */}
+      <div>
+        <h3 className="text-sm font-bold text-[#163832]">{item.label}</h3>
+        <p className="mt-1.5 text-[13px] leading-5 text-[#5c6f67]">
+          {item.description}
+        </p>
+      </div>
+    </div>
+  );
+}
+
+export default function Statics() {
+  return (
+    <section className="relative overflow-hidden bg-[#f7faf8] px-4 py-16 sm:px-6 sm:py-20 lg:px-10">
+      {/* Soft background shapes */}
+      <div className="pointer-events-none absolute -left-24 top-10 h-72 w-72 rounded-full bg-[#0a7a6c]/[0.04] blur-3xl" />
+      <div className="pointer-events-none absolute -right-20 bottom-0 h-64 w-64 rounded-full bg-[#e88b42]/[0.05] blur-3xl" />
+
+      <div className="relative mx-auto max-w-6xl">
+        {/* Header */}
+        <div className="mx-auto mb-12 max-w-2xl text-center">
+          <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-[#d6e8df] bg-white px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-[0.12em] text-[#0a7a6c] shadow-sm">
+            <Sparkles size={12} className="text-[#e88b42]" />
+            Trusted by Travellers
           </div>
 
-          <h2 className="text-3xl font-extrabold leading-tight tracking-tight sm:text-4xl lg:text-5xl">
-            Why Travel With{" "}
-            <span className="text-[#087e70]">Dream Sky Airways?</span>
+          <h2 className="text-[1.85rem] font-bold leading-tight tracking-tight text-[#163832] sm:text-4xl">
+            Why 50K+ Travellers
+            <span className="mt-1 block text-[#0a7a6c]">
+              Choose Dream Sky Airways
+            </span>
           </h2>
 
-          <p className="mx-auto max-w-2xl text-sm leading-7 text-gray-600 sm:text-base">
-            From choosing your destination to organising the details, we help
-            make planning your next holiday simpler and more convenient.
+          <p className="mx-auto mt-4 max-w-md text-[15px] leading-7 text-[#5c6f67]">
+            Holiday packages, honeymoon trips and family vacations planned with
+            verified stays, cabs and best prices across India.
           </p>
         </div>
 
-        {/* Benefits grid */}
-        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {POINTS.map((item, idx) => {
-            const Icon = item.icon;
-
-            return (
-              <article
-                key={item.code}
-                className={`group relative overflow-hidden rounded-3xl border border-[#e1ebe5] bg-white p-6 shadow-[0_8px_30px_rgba(23,59,53,0.04)] transition-all duration-500 hover:-translate-y-1.5 hover:border-[#087e70]/40 hover:shadow-[0_18px_40px_rgba(23,59,53,0.09)] sm:p-7 ${
-                  idx === 3 ? "lg:col-start-1" : ""
-                }`}
-              >
-                {/* Top accent */}
-                <div className="absolute left-0 top-0 h-1 w-0 bg-[#087e70] transition-all duration-500 group-hover:w-full" />
-
-                <div className="mb-6 flex items-center justify-between">
-                  <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#e8f4ef] text-[#087e70] transition-all duration-300 group-hover:bg-[#087e70] group-hover:text-white">
-                    <Icon size={23} strokeWidth={1.8} />
-                  </div>
-
-                  <div className="flex items-center gap-2">
-                    <span className="font-mono text-sm font-bold tracking-wider text-gray-400 transition-colors group-hover:text-[#087e70]">
-                      {item.code}
-                    </span>
-                    <ArrowUpRight
-                      size={17}
-                      className="text-gray-300 transition-all duration-300 group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:text-[#e88b42]"
-                    />
-                  </div>
-                </div>
-
-                <h3 className="mb-3 text-lg font-bold leading-snug text-[#173b35] transition-colors duration-300 group-hover:text-[#087e70] sm:text-xl">
-                  {item.title}
-                </h3>
-
-                <p className="text-sm leading-7 text-gray-600">
-                  {item.desc}
-                </p>
-
-                <div className="mt-6 h-px w-full bg-[#edf2ee]" />
-
-                <div className="mt-4 flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#087e70]">
-                  <span className="h-1.5 w-1.5 rounded-full bg-[#e88b42]" />
-                  Your Journey, Your Way
-                </div>
-              </article>
-            );
-          })}
+        {/* Stats Grid */}
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {STATS_DATA.map((item) => (
+            <StatCard key={item.id} item={item} />
+          ))}
         </div>
 
-        {/* Bottom message */}
-        <div className="flex flex-col items-center justify-between gap-5 rounded-3xl bg-[#173b35] p-6 text-center text-white sm:flex-row sm:px-8 sm:py-7 sm:text-left">
-          <div>
-            <p className="mb-2 text-xs font-bold uppercase tracking-[0.18em] text-[#f2b47e]">
-              Start Exploring
-            </p>
-            <h3 className="text-xl font-bold sm:text-2xl">
-              Let&apos;s plan your next adventure.
-            </h3>
-            <p className="mt-2 text-sm leading-6 text-white/70">
-              Tell us where you want to go, and explore the possibilities.
-            </p>
+        {/* Bottom strip */}
+        <div className="mt-10 flex items-center justify-center gap-3 rounded-2xl border border-[#e5ece8] bg-white px-5 py-4 shadow-sm">
+          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#eef6f2] text-[#0a7a6c]">
+            <TrendingUp size={16} />
           </div>
-
-          <a
-            href="/contact"
-            className="inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-[#e88b42] px-6 py-3.5 text-sm font-bold text-white transition-all duration-300 hover:bg-[#d87830] hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-[#f2b47e] focus:ring-offset-2 focus:ring-offset-[#173b35]"
-          >
-            Plan Your Trip
-            <ArrowUpRight size={18} />
-          </a>
+          <p className="text-[13px] leading-5 text-[#5c6f67]">
+            Your next holiday package could be the beginning of another
+            wonderful travel story.
+          </p>
         </div>
       </div>
     </section>

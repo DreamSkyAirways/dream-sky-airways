@@ -26,8 +26,8 @@ const STATS_DATA: StatItem[] = [
     targetNumber: 50,
     suffix: "K+",
     decimals: 0,
-    label: "Happy Travelers",
-    description: "Memorable journeys start here",
+    label: "Happy Travellers",
+    description: "Holiday packages & tours booked with Dream Sky Airways",
     icon: Users,
   },
   {
@@ -35,8 +35,8 @@ const STATS_DATA: StatItem[] = [
     targetNumber: 120,
     suffix: "+",
     decimals: 0,
-    label: "Destinations",
-    description: "Places waiting to be explored",
+    label: "Destinations in India",
+    description: "Manali, Kashmir, Goa, Kerala, Rajasthan & more",
     icon: MapPin,
   },
   {
@@ -44,8 +44,8 @@ const STATS_DATA: StatItem[] = [
     targetNumber: 25,
     suffix: "K+",
     decimals: 0,
-    label: "Bookings",
-    description: "Trips planned with care",
+    label: "Tour Bookings",
+    description: "Honeymoon, family & group tour packages booked",
     icon: Ticket,
   },
   {
@@ -54,7 +54,7 @@ const STATS_DATA: StatItem[] = [
     suffix: "/5",
     decimals: 1,
     label: "Customer Rating",
-    description: "Experiences that matter",
+    description: "Rated by travellers for best price & support",
     icon: Star,
   },
 ];
@@ -71,16 +71,11 @@ function useCountUp(target: number, active: boolean, duration = 1600) {
     const animate = (now: number) => {
       const progress = Math.min((now - startTime) / duration, 1);
       const easedProgress = 1 - Math.pow(1 - progress, 4);
-
       setCount(Number((target * easedProgress).toFixed(2)));
-
-      if (progress < 1) {
-        frameId = requestAnimationFrame(animate);
-      }
+      if (progress < 1) frameId = requestAnimationFrame(animate);
     };
 
     frameId = requestAnimationFrame(animate);
-
     return () => cancelAnimationFrame(frameId);
   }, [target, active, duration]);
 
@@ -111,7 +106,6 @@ function StatCard({ item }: { item: StatItem }) {
     );
 
     observer.observe(element);
-
     return () => observer.disconnect();
   }, []);
 
@@ -126,33 +120,39 @@ function StatCard({ item }: { item: StatItem }) {
   return (
     <div
       ref={cardRef}
-      className="group relative overflow-hidden rounded-3xl border border-[#e3ece8] bg-white p-6 shadow-[0_8px_30px_rgba(23,59,53,0.04)] transition-all duration-500 hover:-translate-y-2 hover:border-[#087e70]/40 hover:shadow-[0_20px_45px_rgba(23,59,53,0.10)] sm:p-8"
+      className="group relative overflow-hidden rounded-2xl border border-[#e4ebe6] bg-white p-6 transition-all duration-300 hover:-translate-y-1 hover:border-[#0a7a6c]/30 hover:shadow-[0_12px_32px_rgba(22,56,50,0.08)] sm:p-7"
     >
-      <div className="absolute -right-10 -top-10 h-32 w-32 rounded-full bg-[#087e70]/[0.04] transition-transform duration-500 group-hover:scale-150" />
+      {/* Soft corner glow */}
+      <div className="pointer-events-none absolute -right-8 -top-8 h-28 w-28 rounded-full bg-[#0a7a6c]/[0.04] transition-transform duration-500 group-hover:scale-150" />
 
-      <div className="relative flex flex-col items-center text-center">
-        <div className="mb-6 flex h-14 w-14 items-center justify-center rounded-2xl bg-[#e8f4ef] text-[#087e70] transition-all duration-300 group-hover:bg-[#087e70] group-hover:text-white">
-          <Icon size={27} strokeWidth={1.8} />
+      <div className="relative">
+        {/* Icon */}
+        <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-xl bg-[#eef6f2] text-[#0a7a6c] transition-all duration-300 group-hover:bg-[#0a7a6c] group-hover:text-white">
+          <Icon size={22} strokeWidth={1.9} />
         </div>
 
-        <div className="mb-2 flex items-baseline justify-center gap-0.5">
-          <span className="text-4xl font-extrabold tracking-tight text-[#173b35] transition-colors duration-300 group-hover:text-[#087e70] sm:text-5xl lg:text-6xl">
+        {/* Number */}
+        <div className="mb-3 flex items-baseline gap-0.5">
+          <span className="text-3xl font-bold tracking-tight text-[#163832] transition-colors duration-300 group-hover:text-[#0a7a6c] sm:text-4xl">
             {formattedValue}
           </span>
-          <span className="text-xl font-bold text-[#e88b42] sm:text-2xl">
+          <span className="text-lg font-semibold text-[#e88b42] sm:text-xl">
             {item.suffix}
           </span>
         </div>
 
-        <h3 className="text-sm font-bold uppercase tracking-[0.12em] text-[#173b35] sm:text-base">
+        {/* Label */}
+        <h3 className="text-[13px] font-semibold uppercase tracking-[0.1em] text-[#163832]">
           {item.label}
         </h3>
 
-        <p className="mt-2 text-sm leading-6 text-gray-500">
+        {/* Description */}
+        <p className="mt-2 text-[13px] leading-5 text-[#5c6f67]">
           {item.description}
         </p>
 
-        <div className="mt-5 h-1 w-10 rounded-full bg-[#e88b42] transition-all duration-300 group-hover:w-20" />
+        {/* Accent line */}
+        <div className="mt-5 h-[3px] w-8 rounded-full bg-[#e88b42] transition-all duration-300 group-hover:w-14" />
       </div>
     </div>
   );
@@ -160,43 +160,48 @@ function StatCard({ item }: { item: StatItem }) {
 
 export default function Statics() {
   return (
-    <section className="relative overflow-hidden border-y border-[#e6eee9] bg-[#f8faf7] px-4 py-16 sm:px-8 sm:py-20 lg:px-16">
-      <div className="pointer-events-none absolute -left-32 top-10 h-72 w-72 rounded-full bg-[#087e70]/[0.05] blur-3xl" />
-      <div className="pointer-events-none absolute -right-32 bottom-0 h-72 w-72 rounded-full bg-[#e88b42]/[0.07] blur-3xl" />
+    <section className="relative overflow-hidden border-y border-[#e6eee9] bg-[#f7faf8] px-4 py-16 sm:px-6 sm:py-20 lg:px-10">
+      {/* Background blobs */}
+      <div className="pointer-events-none absolute -left-28 top-16 h-64 w-64 rounded-full bg-[#0a7a6c]/[0.05] blur-3xl" />
+      <div className="pointer-events-none absolute -right-28 bottom-8 h-64 w-64 rounded-full bg-[#e88b42]/[0.06] blur-3xl" />
 
-      <div className="relative mx-auto max-w-7xl">
-        <div className="mx-auto mb-12 max-w-2xl text-center sm:mb-16">
-          <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-[#087e70]/15 bg-white px-4 py-2 text-sm font-semibold text-[#087e70] shadow-sm">
-            <Sparkles size={16} />
-            <span>Our Journey Together</span>
+      <div className="relative mx-auto max-w-6xl">
+        {/* Header */}
+        <div className="mx-auto mb-12 max-w-2xl text-center sm:mb-14">
+          <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-[#d6e8df] bg-white/80 px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#0a7a6c] shadow-sm backdrop-blur-sm">
+            <Sparkles size={13} className="text-[#e88b42]" />
+            Trusted Tour & Travel Services
           </div>
 
-          <h2 className="text-3xl font-extrabold leading-tight tracking-tight text-[#173b35] sm:text-4xl lg:text-5xl">
-            Every Journey Has a Story.
-            <span className="mt-2 block text-[#087e70]">
-              Here&apos;s Ours.
+          <h2 className="text-[1.75rem] font-bold leading-[1.2] tracking-tight text-[#163832] sm:text-4xl lg:text-[2.5rem]">
+            Why 50K+ Travellers Choose
+            <span className="mt-1.5 block text-[#0a7a6c]">
+              Dream Sky Airways
             </span>
           </h2>
 
-          <p className="mx-auto mt-5 max-w-xl text-sm leading-7 text-gray-600 sm:text-base">
-            From discovering new destinations to planning unforgettable
-            holidays, we aim to make every travel experience meaningful.
+          <p className="mx-auto mt-5 max-w-lg text-[15px] leading-7 text-[#5c6f67]">
+            From Manali to Kashmir, Goa to Kerala — we plan holiday packages,
+            honeymoon trips & family vacations with verified hotels, cabs and
+            the best prices.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
+        {/* Stats grid */}
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:gap-5">
           {STATS_DATA.map((item) => (
             <StatCard key={item.id} item={item} />
           ))}
         </div>
 
-        <div className="mt-10 flex flex-col items-center justify-center gap-3 text-center sm:flex-row">
-          <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#e8f4ef] text-[#087e70]">
-            <TrendingUp size={20} />
+        {/* Bottom note */}
+        <div className="mt-10 flex items-center justify-center gap-3 text-center">
+          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#eef6f2] text-[#0a7a6c]">
+            <TrendingUp size={16} />
           </div>
-          <p className="max-w-xl text-sm leading-6 text-gray-600">
-            Your next adventure could be the beginning of another wonderful
-            travel story.
+          <p className="max-w-md text-[13px] leading-5 text-[#5c6f67]">
+            Your next holiday package could be the beginning of another
+            wonderful travel story.
           </p>
         </div>
       </div>

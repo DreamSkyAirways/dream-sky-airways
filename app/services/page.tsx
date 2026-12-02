@@ -5,9 +5,19 @@ import WhyChooseUs from '@/components/services/WhyChooseUs'
 import Statics from '@/components/services/Statics'
 
 export const metadata = {
-  title: 'Our Services & Packages | Dream Sky Airways',
+  title: 'Tour & Travel Services | Holiday Packages - Dream Sky Airways',
   description:
-    'Explore express bus services, flight bookings, cab rentals, tour & honeymoon packages, and motorbike expeditions with Dream Sky Airways.',
+    'Book tour & travel services with Dream Sky Airways - holiday packages, honeymoon trips, hotel booking, cab, flight & visa assistance in India.',
+  keywords: ['tour and travel services', 'holiday packages India', 'honeymoon packages', 'Dream Sky Airways'],
+  openGraph: {
+    title: 'Tour & Travel Services | Holiday Packages - Dream Sky Airways',
+    description: 'Holiday packages, honeymoon & family trips, hotel, cab, flight & visa assistance - all in one place.',
+    url: 'https://dreamskyairways.com/services',
+    type: 'website',
+  },
+  alternates: {
+    canonical: 'https://dreamskyairways.com/services',
+  },
 }
 
 export default function ServicesPage() {
