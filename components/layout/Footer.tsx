@@ -264,11 +264,11 @@ export default function Footer() {
               </a>
 
               <a
-                href="tel:+911205213312"
+                href="tel:+911205058588"
                 className="flex items-start gap-3 text-sm text-white/70 transition hover:text-[#f0a05a]"
               >
                 <Phone size={18} className="mt-0.5 shrink-0 text-[#e88b42]" />
-                <span>+91-1205213312</span>
+                <span>+91-1205058588</span>
               </a>
 
               <a
